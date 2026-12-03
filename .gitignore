@@ -9,6 +9,14 @@ service_role_key*
 # Documents and PDFs
 *.pdf
 
+# Local-only documentation, raw resources, QA scripts, and placeholders
+docs/
+Resources/
+tests/
+*.gitkeep
+README.md
+.env.example
+
 # Operating System files
 .DS_Store
 Thumbs.db
