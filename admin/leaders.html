@@ -110,7 +110,7 @@
         <div class="flex justify-between items-center flex-wrap gap-4" style="margin-bottom: 1.5rem;">
           <div>
             <h1 style="font-size: 1.5rem; color: var(--color-primary); margin-bottom: 0.25rem;">Leaders Management</h1>
-            <p style="font-size: 0.875rem; color: var(--color-text-muted); margin: 0;">Control photo, name, title, section, and display order for Advisory Board (4+3), Founder (2), Convener (12), and Executive Committee.</p>
+            <p style="font-size: 0.875rem; color: var(--color-text-muted); margin: 0;">Control photo, name, title, section, and display order for Advisory Board (4+4), Founder (2), Convener (12), and Executive Committee.</p>
           </div>
           <div class="flex gap-2">
             <a href="../leaders/index.html" target="_blank" class="btn btn-outline btn-sm">Preview Live Page</a>
@@ -127,7 +127,7 @@
 
         <!-- Section Summary Info -->
         <div class="alert alert-info" style="margin-bottom: 1.25rem;">
-          <span><strong>Layout Order:</strong> Advisory Board displays 4 in row 1 &amp; 3 in row 2 (orders 1–7). Founder displays 2 in one row. Convener displays 6 per row (12 total). Executive Committee shows <em>"Executive Committee will be published soon."</em> until verified members are added.</span>
+          <span><strong>Layout Order:</strong> Advisory Board displays 4 in row 1 &amp; 4 in row 2 (orders 1–8). Founder displays 2 in one row. Convener displays 6 per row (12 total). Executive Committee shows <em>"Executive Committee will be published soon."</em> until verified members are added.</span>
         </div>
 
         <!-- Filter Tabs -->
@@ -136,7 +136,7 @@
             All <span class="leader-tab-count" id="count-all">0</span>
           </button>
           <button type="button" class="leader-filter-tab" data-section-filter="advisory">
-            Advisory Board <span class="leader-tab-count" id="count-advisory">0/7</span>
+            Advisory Board <span class="leader-tab-count" id="count-advisory">0/8</span>
           </button>
           <button type="button" class="leader-filter-tab" data-section-filter="founder">
             Founder <span class="leader-tab-count" id="count-founder">0/2</span>
@@ -234,7 +234,7 @@
             <div class="form-group">
               <label class="form-label" for="ldr-section">Leader Section <span class="required">*</span></label>
               <select id="ldr-section" class="form-control" required>
-                <option value="advisory">Advisory Board (4 + 3)</option>
+                <option value="advisory">Advisory Board (4 + 4)</option>
                 <option value="founder">Founder (2)</option>
                 <option value="convener">Convener (12 — 6 per row)</option>
                 <option value="executive">Executive Committee</option>
@@ -285,7 +285,7 @@
     };
 
     const SECTION_TARGETS = {
-      advisory: 7,
+      advisory: 8,
       founder: 2,
       convener: 12
     };
@@ -345,7 +345,7 @@
 
       const titleMap = {
         all: 'All Leaders',
-        advisory: 'Advisory Board (4 + 3)',
+        advisory: 'Advisory Board (4 + 4)',
         founder: 'Founder (2)',
         convener: 'Convener (12 — 6 per row)',
         executive: 'Executive Committee'

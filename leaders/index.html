@@ -120,7 +120,7 @@
       </div>
     </section>
 
-    <!-- 1. Advisory Board (2 lines: 1st line 4, 2nd line 3) -->
+    <!-- 1. Advisory Board (2 lines: 1st line 4, 2nd line 4) -->
     <section class="leader-band leader-band-white" id="advisory-board" aria-labelledby="heading-advisory">
       <div class="container">
         <div class="leader-chapter-header">
@@ -329,20 +329,20 @@
 
       function renderAdvisory(container, members) {
         container.innerHTML = '';
-        const list = members.length > 0 ? members : createPlaceholderSlots(7, 'Advisor');
+        const list = members.length > 0 ? members : createPlaceholderSlots(8, 'Advisor');
 
         const firstLine = list.slice(0, 4);
-        const secondLine = list.slice(4, 7);
-        const extras = list.slice(7);
+        const secondLine = list.slice(4, 8);
+        const extras = list.slice(8);
 
         if (firstLine.length > 0) {
           container.appendChild(renderRow(firstLine, 'leader-row-4', 0));
         }
         if (secondLine.length > 0) {
-          container.appendChild(renderRow(secondLine, secondLine.length === 3 ? 'leader-row-3' : 'leader-row-flex', 4));
+          container.appendChild(renderRow(secondLine, secondLine.length === 4 ? 'leader-row-4' : (secondLine.length === 3 ? 'leader-row-3' : 'leader-row-flex'), 4));
         }
         if (extras.length > 0) {
-          container.appendChild(renderRow(extras, 'leader-row-flex', 7));
+          container.appendChild(renderRow(extras, 'leader-row-flex', 8));
         }
       }
 
