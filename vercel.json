@@ -1,5 +1,7 @@
 {
   "version": 2,
+  "buildCommand": "node scripts/generate-env.js",
+  "outputDirectory": ".",
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [

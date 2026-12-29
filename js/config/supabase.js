@@ -17,31 +17,39 @@
     'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...'
   ];
 
-  // Default / Placeholder configuration (replaced via .env or runtime config)
+  function hasValidCredentials(url, key) {
+    const cleanUrl = (url || '').trim();
+    const cleanKey = (key || '').trim();
+    if (!cleanUrl || !cleanKey) return false;
+    if (PLACEHOLDER_URLS.includes(cleanUrl) || PLACEHOLDER_KEYS.includes(cleanKey)) return false;
+    if (cleanUrl.includes('xyzcompany.supabase.co') || cleanUrl.includes('your-project-id.supabase.co')) return false;
+    if (cleanKey.includes('dummy_anon_key')) return false;
+    return true;
+  }
+
+  // Default / Build-time configuration (injected via js/config/env.js on Vercel)
+  const envUrl = (window.NSTUANS_SUPABASE_URL || '').trim();
+  const envKey = (window.NSTUANS_SUPABASE_ANON_KEY || '').trim();
+
   const SUPABASE_CONFIG = {
-    url: window.NSTUANS_SUPABASE_URL || 'https://xyzcompany.supabase.co',
-    anonKey: window.NSTUANS_SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.dummy_anon_key'
+    url: envUrl || 'https://xyzcompany.supabase.co',
+    anonKey: envKey || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.dummy_anon_key'
   };
 
-  // Attempt to load from localStorage if configured dynamically by admin
+  // Allow localStorage override only when valid env config is not provided
+  // (prevents stale/placeholder localStorage entries from breaking live deployments)
   const storedUrl = localStorage.getItem('NSTUANS_SUPABASE_URL');
   const storedKey = localStorage.getItem('NSTUANS_SUPABASE_ANON_KEY');
 
-  if (storedUrl && storedKey) {
-    SUPABASE_CONFIG.url = storedUrl;
-    SUPABASE_CONFIG.anonKey = storedKey;
+  if (!hasValidCredentials(envUrl, envKey) && hasValidCredentials(storedUrl, storedKey)) {
+    SUPABASE_CONFIG.url = storedUrl.trim();
+    SUPABASE_CONFIG.anonKey = storedKey.trim();
   }
 
   let supabaseClient = null;
 
   function isConfigured() {
-    const url = (SUPABASE_CONFIG.url || '').trim();
-    const key = (SUPABASE_CONFIG.anonKey || '').trim();
-    if (!url || !key) return false;
-    if (PLACEHOLDER_URLS.includes(url) || PLACEHOLDER_KEYS.includes(key)) return false;
-    if (url.includes('xyzcompany.supabase.co') || url.includes('your-project-id.supabase.co')) return false;
-    if (key.includes('dummy_anon_key')) return false;
-    return true;
+    return hasValidCredentials(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
   }
 
   function getClient() {
