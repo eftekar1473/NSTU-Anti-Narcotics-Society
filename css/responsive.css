@@ -27,6 +27,28 @@
     grid-template-columns: 1fr 1fr;
     gap: var(--space-8);
   }
+
+  .leader-row-4 {
+    grid-template-columns: repeat(2, minmax(0, 235px));
+  }
+
+  .leader-row-3 {
+    grid-template-columns: repeat(3, minmax(0, 210px));
+  }
+
+  .leader-row-6 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .leader-circle {
+    width: 142px;
+    height: 142px;
+  }
+
+  .leader-band-dark .leader-circle {
+    width: 162px;
+    height: 162px;
+  }
 }
 
 /* ==========================================================================
@@ -116,6 +138,63 @@
     width: 100%;
     display: flex;
   }
+
+  /* Leaders showcase grids */
+  .leaders-hero {
+    padding: 3.25rem 0 2.75rem;
+  }
+
+  .leader-band {
+    padding: 3.5rem 0;
+  }
+
+  .leader-chapter-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .leader-row-4,
+  .leader-row-3,
+  .leader-row-2,
+  .leader-row-6 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 0.9rem;
+  }
+
+  .leader-profile-item,
+  .leader-band-dark .leader-profile-item {
+    padding: 1rem 0.45rem 0.95rem;
+  }
+
+  .leader-circle,
+  .leader-row-6 .leader-circle {
+    width: 112px;
+    height: 112px;
+  }
+
+  .leader-band-dark .leader-circle {
+    width: 124px;
+    height: 124px;
+  }
+
+  .leader-profile-name {
+    font-size: 0.94rem;
+  }
+
+  .leader-band-dark .leader-profile-name {
+    font-size: 1rem;
+  }
+
+  .leader-profile-title {
+    font-size: 0.8rem;
+  }
+
+  .leader-coming-soon {
+    padding: 2.5rem 1.5rem;
+  }
+
+  .leaders-join-banner {
+    padding: 2.25rem 1.35rem;
+  }
 }
 
 /* ==========================================================================
@@ -125,6 +204,17 @@
   .container {
     padding-left: var(--space-4);
     padding-right: var(--space-4);
+  }
+
+  .leader-circle,
+  .leader-row-6 .leader-circle,
+  .leader-band-dark .leader-circle {
+    width: 102px;
+    height: 102px;
+  }
+
+  .leader-avatar-frame::before {
+    inset: -6px;
   }
 
   .toast-container {

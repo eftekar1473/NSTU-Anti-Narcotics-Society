@@ -169,14 +169,18 @@ INSERT INTO committee_positions (title, category, rank_order) VALUES
 ('Chief Patron & Advisor', 'advisory', 1),
 ('Faculty Advisor', 'advisory', 2),
 ('Counseling Advisor', 'advisory', 3),
-('President', 'executive', 4),
-('Vice President', 'executive', 5),
-('General Secretary', 'executive', 6),
-('Joint Secretary', 'executive', 7),
-('Organizing Secretary', 'executive', 8),
-('Research & Publication Secretary', 'executive', 9),
-('Treasurer', 'executive', 10),
-('Executive Member', 'executive', 11);
+('Advisory Board Member', 'advisory', 4),
+('Founder', 'founder', 5),
+('Convener', 'convener', 6),
+('Joint Convener', 'convener', 7),
+('President', 'executive', 8),
+('Vice President', 'executive', 9),
+('General Secretary', 'executive', 10),
+('Joint Secretary', 'executive', 11),
+('Organizing Secretary', 'executive', 12),
+('Research & Publication Secretary', 'executive', 13),
+('Treasurer', 'executive', 14),
+('Executive Member', 'executive', 15);
 
 -- 6. Committee Terms
 INSERT INTO committee_terms (term_name, start_year, end_year, is_current) VALUES
