@@ -1698,6 +1698,32 @@ textarea.form-control {
   color: var(--color-text-muted);
 }
 
+.leader-profile-dept {
+  font-size: 0.78rem;
+  font-weight: var(--font-weight-normal);
+  color: var(--color-text-muted);
+  line-height: 1.35;
+  margin: 0.25rem 0 0;
+  word-break: break-word;
+}
+
+.leader-band-dark .leader-profile-dept {
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.leader-row-6 .leader-profile-dept {
+  font-size: 0.72rem;
+  color: var(--color-text-subtle);
+  margin-top: 0.18rem;
+}
+
+.leader-table-dept {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  margin-top: 0.15rem;
+}
+
 /* Executive Committee Bespoke Announcement Card */
 .leader-coming-soon {
   position: relative;

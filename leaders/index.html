@@ -264,6 +264,7 @@
         const safeUrl = window.NSTUANS_LeaderService?.getSafeImageUrl(member.profile_image, '../') || '';
         const nameText = String(member.full_name || 'Name Pending').trim();
         const titleText = String(member.display_title || member.designation || member.title || '').trim();
+        const deptText = String(member.department || '').trim();
 
         const makePlaceholder = () => {
           const ph = document.createElement('div');
@@ -300,6 +301,13 @@
         item.appendChild(frame);
         item.appendChild(nameEl);
         item.appendChild(titleEl);
+
+        if (deptText) {
+          const deptEl = document.createElement('p');
+          deptEl.className = 'leader-profile-dept';
+          deptEl.textContent = deptText;
+          item.appendChild(deptEl);
+        }
         return item;
       }
 
@@ -307,6 +315,7 @@
         return Array.from({ length: count }, (_, idx) => ({
           full_name: `${labelPrefix} ${idx + 1}`,
           display_title: 'To be updated by Admin',
+          department: 'Department Pending',
           profile_image: ''
         }));
       }
