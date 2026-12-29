@@ -233,22 +233,148 @@
   <script src="../js/components/toast.js"></script>
   <script src="../js/admin/adminApp.js"></script>
   <script>
+    let loadedLeaders = [];
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function escapeJsAttr(str) {
+      return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    function renderLeadersTable(leaders) {
+      const tbody = document.getElementById('leaders-table-body');
+      if (!tbody) return;
+      if (leaders.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:2rem; color:var(--color-text-muted);">No committee members found.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = leaders.map(ldr => {
+        const posTitle = ldr.committee_positions?.title || 'Committee Member';
+        const verifiedPill = ldr.is_verified
+          ? '<span class="status-pill approved"><span class="status-dot"></span> Verified</span>'
+          : '<span class="status-pill pending"><span class="status-dot"></span> Awaiting Verification</span>';
+        const verifyBtn = ldr.is_verified
+          ? ''
+          : `<button class="btn-table-action" onclick="verifyLeader('${escapeJsAttr(ldr.id)}')">Verify</button>`;
+        return `
+          <tr data-leader-id="${escapeHtml(ldr.id)}">
+            <td><strong>${escapeHtml(ldr.full_name)}</strong></td>
+            <td>${escapeHtml(posTitle)}</td>
+            <td>${escapeHtml(ldr.department)}</td>
+            <td>${verifiedPill}</td>
+            <td>
+              <div class="table-actions">
+                ${verifyBtn}
+                <button class="btn-table-action delete" onclick="deleteLeader('${escapeJsAttr(ldr.id)}', '${escapeJsAttr(ldr.full_name)}')">Delete</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function loadLeaders() {
+      const client = window.NSTUANS_Config?.getClient();
+      if (!client) return;
+      try {
+        const { data, error } = await client
+          .from('committee_members')
+          .select('*, committee_positions(title, category), committee_terms(term_name)')
+          .order('display_order', { ascending: true });
+        if (!error && Array.isArray(data)) {
+          loadedLeaders = data;
+          renderLeadersTable(data);
+        }
+      } catch (err) {
+        console.warn('Could not load leaders from Supabase:', err);
+      }
+    }
+
+    async function resolveTermAndPosition(client, posTitle, category) {
+      let { data: term } = await client
+        .from('committee_terms')
+        .select('id')
+        .eq('is_current', true)
+        .limit(1)
+        .maybeSingle();
+
+      if (!term) {
+        const year = new Date().getFullYear();
+        const { data: createdTerm, error: termErr } = await client
+          .from('committee_terms')
+          .insert([{ term_name: `${year}-${year + 1}`, start_year: year, end_year: year + 1, is_current: true }])
+          .select('id')
+          .single();
+        if (termErr) throw termErr;
+        term = createdTerm;
+      }
+
+      let { data: pos } = await client
+        .from('committee_positions')
+        .select('id')
+        .eq('title', posTitle)
+        .limit(1)
+        .maybeSingle();
+
+      if (!pos) {
+        const { data: createdPos, error: posErr } = await client
+          .from('committee_positions')
+          .insert([{ title: posTitle, category: category || 'general', rank_order: 10 }])
+          .select('id')
+          .single();
+        if (posErr) throw posErr;
+        pos = createdPos;
+      }
+
+      return { termId: term.id, positionId: pos.id };
+    }
+
     document.addEventListener('DOMContentLoaded', async () => {
       await window.NSTUANS_AdminApp.init();
+      await loadLeaders();
 
       document.getElementById('btn-create-leader').addEventListener('click', () => {
         document.getElementById('leader-form').reset();
         NSTUANS_Modal.open('leader-editor-modal');
       });
 
-      document.getElementById('btn-save-leader').addEventListener('click', () => {
+      document.getElementById('btn-save-leader').addEventListener('click', async () => {
         const name = document.getElementById('ldr-name').value.trim();
         const pos = document.getElementById('ldr-position').value;
+        const category = document.getElementById('ldr-category').value;
         const dept = document.getElementById('ldr-dept').value.trim();
+        const bio = document.getElementById('ldr-bio').value.trim();
+        const isVerified = document.getElementById('ldr-verified').checked;
 
         if (!name || !dept) {
           NSTUANS_Toast.error('Please enter name and department.');
           return;
+        }
+
+        const client = window.NSTUANS_Config?.getClient();
+        if (client) {
+          try {
+            const { termId, positionId } = await resolveTermAndPosition(client, pos, category);
+            const { error } = await client.from('committee_members').insert([{
+              committee_term_id: termId,
+              position_id: positionId,
+              full_name: name,
+              department: dept,
+              biography: bio || null,
+              is_active: true,
+              is_verified: isVerified
+            }]);
+            if (error) throw error;
+            await loadLeaders();
+          } catch (err) {
+            console.error('Supabase leader save failed:', err);
+            NSTUANS_Toast.error('Failed to save profile: ' + (err.message || 'Database error'));
+            return;
+          }
         }
 
         NSTUANS_Modal.close();
@@ -256,7 +382,22 @@
       });
     });
 
-    function verifyLeader(id) {
+    async function verifyLeader(id) {
+      const client = window.NSTUANS_Config?.getClient();
+      if (client) {
+        try {
+          const { error } = await client
+            .from('committee_members')
+            .update({ is_verified: true })
+            .eq('id', id);
+          if (error) throw error;
+          await loadLeaders();
+        } catch (err) {
+          console.error('Supabase leader verify failed:', err);
+          NSTUANS_Toast.error('Failed to verify profile: ' + (err.message || 'Database error'));
+          return;
+        }
+      }
       NSTUANS_Toast.success('Leader profile verified and published.');
     }
 
@@ -267,7 +408,21 @@
         confirmText: 'Delete',
         cancelText: 'Cancel',
         isDestructive: true,
-        onConfirm: () => {
+        onConfirm: async () => {
+          const client = window.NSTUANS_Config?.getClient();
+          if (client) {
+            try {
+              const { error } = await client.from('committee_members').delete().eq('id', id);
+              if (error) throw error;
+              await loadLeaders();
+              NSTUANS_Toast.success('Leader profile removed.');
+              return;
+            } catch (err) {
+              console.error('Supabase leader delete failed:', err);
+              NSTUANS_Toast.error('Failed to delete profile: ' + (err.message || 'Database error'));
+              return;
+            }
+          }
           const row = document.querySelector(`[data-leader-id="${id}"]`);
           if (row) row.remove();
           NSTUANS_Toast.success(`Leader profile removed.`);

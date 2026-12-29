@@ -242,8 +242,63 @@
   <script src="../js/components/toast.js"></script>
   <script src="../js/admin/adminApp.js"></script>
   <script>
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function escapeJsAttr(str) {
+      return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    function renderAlbumsTable(albums) {
+      const tbody = document.getElementById('albums-table-body');
+      if (!tbody) return;
+      if (albums.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:2rem; color:var(--color-text-muted);">No albums found.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = albums.map(alb => {
+        const statusClass = alb.status === 'published' ? 'published' : alb.status === 'archived' ? 'rejected' : 'pending';
+        const statusLabel = alb.status ? alb.status.charAt(0).toUpperCase() + alb.status.slice(1) : 'Draft';
+        const coverName = (alb.cover_image || '').split('/').pop() || 'N/A';
+        return `
+          <tr data-album-id="${escapeHtml(alb.id)}">
+            <td><strong>${escapeHtml(alb.title)}</strong></td>
+            <td>${escapeHtml(alb.event_date || 'Unspecified')}</td>
+            <td><code>${escapeHtml(coverName)}</code></td>
+            <td><span class="status-pill ${statusClass}"><span class="status-dot"></span> ${statusLabel}</span></td>
+            <td>
+              <div class="table-actions">
+                <a href="../gallery/details.html?slug=${encodeURIComponent(alb.slug)}" target="_blank" class="btn-table-action">View</a>
+                <button class="btn-table-action delete" onclick="deleteAlbum('${escapeJsAttr(alb.id)}', '${escapeJsAttr(alb.title)}')">Delete</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function loadAlbums() {
+      const client = window.NSTUANS_Config?.getClient();
+      if (!client) return;
+      try {
+        const { data, error } = await client
+          .from('gallery_albums')
+          .select('*')
+          .order('event_date', { ascending: false });
+        if (!error && Array.isArray(data)) {
+          renderAlbumsTable(data);
+        }
+      } catch (err) {
+        console.warn('Could not load gallery albums from Supabase:', err);
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', async () => {
       await window.NSTUANS_AdminApp.init();
+      await loadAlbums();
 
       document.getElementById('btn-create-album').addEventListener('click', () => {
         document.getElementById('album-form').reset();
@@ -254,12 +309,39 @@
         document.getElementById('alb-slug').value = this.value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
       });
 
-      document.getElementById('btn-save-album').addEventListener('click', () => {
+      document.getElementById('btn-save-album').addEventListener('click', async () => {
         const title = document.getElementById('alb-title').value.trim();
-        if (!title) {
-          NSTUANS_Toast.error('Please provide an album title.');
+        const slug = document.getElementById('alb-slug').value.trim();
+        const eventDate = document.getElementById('alb-date').value;
+        const status = document.getElementById('alb-status').value;
+        const coverImage = document.getElementById('alb-cover').value.trim();
+        const description = document.getElementById('alb-desc').value.trim();
+
+        if (!title || !slug || !coverImage) {
+          NSTUANS_Toast.error('Please provide an album title, slug, and cover image.');
           return;
         }
+
+        const client = window.NSTUANS_Config?.getClient();
+        if (client) {
+          try {
+            const { error } = await client.from('gallery_albums').insert([{
+              title,
+              slug,
+              event_date: eventDate || null,
+              status,
+              cover_image: coverImage,
+              description: description || null
+            }]);
+            if (error) throw error;
+            await loadAlbums();
+          } catch (err) {
+            console.error('Supabase album save failed:', err);
+            NSTUANS_Toast.error('Failed to create album: ' + (err.message || 'Database error'));
+            return;
+          }
+        }
+
         NSTUANS_Modal.close();
         NSTUANS_Toast.success(`Album "${title}" created successfully!`);
       });
@@ -272,7 +354,21 @@
         confirmText: 'Delete Album',
         cancelText: 'Cancel',
         isDestructive: true,
-        onConfirm: () => {
+        onConfirm: async () => {
+          const client = window.NSTUANS_Config?.getClient();
+          if (client) {
+            try {
+              const { error } = await client.from('gallery_albums').delete().eq('id', id);
+              if (error) throw error;
+              await loadAlbums();
+              NSTUANS_Toast.success('Album removed.');
+              return;
+            } catch (err) {
+              console.error('Supabase album delete failed:', err);
+              NSTUANS_Toast.error('Failed to delete album: ' + (err.message || 'Database error'));
+              return;
+            }
+          }
           const row = document.querySelector(`[data-album-id="${id}"]`);
           if (row) row.remove();
           NSTUANS_Toast.success('Album removed.');

@@ -141,7 +141,7 @@
                 <input type="text" id="setting-address" class="form-control" value="Noakhali Science and Technology University (NSTU), Sonapur, Noakhali-3814, Bangladesh">
               </div>
 
-              <button type="button" class="btn btn-primary btn-sm" onclick="NSTUANS_Toast.success('General site settings updated!')">Save General Settings</button>
+              <button type="button" id="btn-save-settings" class="btn btn-primary btn-sm">Save General Settings</button>
             </form>
           </div>
         </div>
@@ -166,7 +166,7 @@
                 <span class="form-hint">Editable by authorized administrators.</span>
               </div>
 
-              <button type="button" class="btn btn-gold btn-sm" onclick="NSTUANS_Toast.success('Mission & Vision statements updated.')">Update Statements</button>
+              <button type="button" id="btn-save-statements" class="btn btn-gold btn-sm">Update Statements</button>
             </form>
           </div>
         </div>
@@ -187,7 +187,7 @@
                   <th>Status</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody id="admin-accounts-tbody">
                 <tr>
                   <td><strong>NSTUANS Lead Admin</strong></td>
                   <td>admin@nstuans.org</td>
@@ -215,8 +215,139 @@
   <script src="../js/components/toast.js"></script>
   <script src="../js/admin/adminApp.js"></script>
   <script>
+    let currentSettingsId = null;
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    async function loadSettingsData() {
+      const client = window.NSTUANS_Config?.getClient();
+      if (!client) return;
+
+      try {
+        const { data: settings } = await client
+          .from('site_settings')
+          .select('*')
+          .limit(1)
+          .maybeSingle();
+
+        if (settings) {
+          currentSettingsId = settings.id;
+          if (settings.site_name) document.getElementById('setting-name').value = settings.site_name;
+          if (settings.site_short_name) document.getElementById('setting-short').value = settings.site_short_name;
+          if (settings.motto) document.getElementById('setting-motto').value = settings.motto;
+          if (settings.office_address) document.getElementById('setting-address').value = settings.office_address;
+        }
+
+        const { data: pages } = await client
+          .from('pages')
+          .select('slug, content')
+          .in('slug', ['mission', 'vision']);
+
+        if (Array.isArray(pages)) {
+          const mission = pages.find(p => p.slug === 'mission');
+          const vision = pages.find(p => p.slug === 'vision');
+          if (mission?.content) document.getElementById('content-mission').value = mission.content;
+          if (vision?.content) document.getElementById('content-vision').value = vision.content;
+        }
+
+        const { data: admins, error: adminsErr } = await client
+          .from('admin_profiles')
+          .select('full_name, email, role, is_active')
+          .order('created_at', { ascending: true });
+
+        if (!adminsErr && Array.isArray(admins) && admins.length > 0) {
+          const tbody = document.getElementById('admin-accounts-tbody');
+          if (tbody) {
+            tbody.innerHTML = admins.map(a => {
+              const roleBadge = a.role === 'super_admin'
+                ? '<span class="badge badge-gold">Super Admin</span>'
+                : '<span class="badge badge-green">Content Admin</span>';
+              const statusPill = a.is_active
+                ? '<span class="status-pill approved"><span class="status-dot"></span> Active</span>'
+                : '<span class="status-pill rejected"><span class="status-dot"></span> Inactive</span>';
+              return `
+                <tr>
+                  <td><strong>${escapeHtml(a.full_name)}</strong></td>
+                  <td>${escapeHtml(a.email)}</td>
+                  <td>${roleBadge}</td>
+                  <td>${statusPill}</td>
+                </tr>
+              `;
+            }).join('');
+          }
+        }
+      } catch (err) {
+        console.warn('Could not load settings from Supabase:', err);
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', async () => {
       await window.NSTUANS_AdminApp.init();
+      await loadSettingsData();
+
+      document.getElementById('btn-save-settings').addEventListener('click', async () => {
+        const site_name = document.getElementById('setting-name').value.trim();
+        const site_short_name = document.getElementById('setting-short').value.trim();
+        const motto = document.getElementById('setting-motto').value.trim();
+        const office_address = document.getElementById('setting-address').value.trim();
+
+        if (!motto) {
+          NSTUANS_Toast.error('Official motto is required.');
+          return;
+        }
+
+        const client = window.NSTUANS_Config?.getClient();
+        if (client) {
+          try {
+            const payload = { site_name, site_short_name, motto, office_address };
+            if (currentSettingsId) {
+              const { error } = await client.from('site_settings').update(payload).eq('id', currentSettingsId);
+              if (error) throw error;
+            } else {
+              const { data, error } = await client.from('site_settings').insert([payload]).select('id').single();
+              if (error) throw error;
+              currentSettingsId = data?.id || null;
+            }
+          } catch (err) {
+            console.error('Supabase settings save failed:', err);
+            NSTUANS_Toast.error('Failed to update settings: ' + (err.message || 'Requires Super Admin'));
+            return;
+          }
+        }
+
+        NSTUANS_Toast.success('General site settings updated!');
+      });
+
+      document.getElementById('btn-save-statements').addEventListener('click', async () => {
+        const missionContent = document.getElementById('content-mission').value.trim();
+        const visionContent = document.getElementById('content-vision').value.trim();
+
+        if (!missionContent || !visionContent) {
+          NSTUANS_Toast.error('Mission and Vision statements cannot be empty.');
+          return;
+        }
+
+        const client = window.NSTUANS_Config?.getClient();
+        if (client) {
+          try {
+            const { error } = await client.from('pages').upsert([
+              { slug: 'mission', title: 'Our Mission', content: missionContent, status: 'published' },
+              { slug: 'vision', title: 'Our Vision', content: visionContent, status: 'published' }
+            ], { onConflict: 'slug' });
+            if (error) throw error;
+          } catch (err) {
+            console.error('Supabase statements save failed:', err);
+            NSTUANS_Toast.error('Failed to update statements: ' + (err.message || 'Database error'));
+            return;
+          }
+        }
+
+        NSTUANS_Toast.success('Mission & Vision statements updated.');
+      });
     });
   </script>
 </body>

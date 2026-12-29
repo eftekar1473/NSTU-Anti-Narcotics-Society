@@ -7,7 +7,41 @@
 (function () {
   'use strict';
 
+  // Cached auth state so synchronous helpers (isAuthenticated, getUser) stay accurate
+  let cachedUser = null;
+  let cachedProfile = null;
+
   const AuthService = {
+    /**
+     * Check whether an authenticated admin session is currently active
+     */
+    isAuthenticated: function () {
+      if (cachedUser) return true;
+      const client = window.NSTUANS_Config?.getClient();
+      if (!client) {
+        return !!localStorage.getItem('nstuans_mock_admin');
+      }
+      return false;
+    },
+
+    /**
+     * Return the cached authenticated user/admin profile object (if available)
+     */
+    getUser: function () {
+      if (cachedProfile) return cachedProfile;
+      if (cachedUser) return cachedUser;
+      const client = window.NSTUANS_Config?.getClient();
+      if (!client) {
+        try {
+          const mock = localStorage.getItem('nstuans_mock_admin');
+          return mock ? JSON.parse(mock) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+      return null;
+    },
+
     /**
      * Authenticate an admin user with email and password
      */
@@ -24,10 +58,12 @@
             role: 'super_admin',
             is_active: true
           };
+          cachedUser = mockProfile;
+          cachedProfile = mockProfile;
           localStorage.setItem('nstuans_mock_admin', JSON.stringify(mockProfile));
           return { user: mockProfile, profile: mockProfile, error: null };
         }
-        return { user: null, error: { message: 'Invalid credentials or Supabase not initialized.' } };
+        return { user: null, error: { message: 'Invalid credentials or Supabase not configured.' } };
       }
 
       // Live Supabase Authentication
@@ -51,12 +87,16 @@
       if (profileError || !profile) {
         // Unauthorized user: Sign out immediately
         await client.auth.signOut();
+        cachedUser = null;
+        cachedProfile = null;
         return {
           user: null,
           error: { message: 'Access denied: You are not an authorized administrator.' }
         };
       }
 
+      cachedUser = authData.user;
+      cachedProfile = profile;
       return { user: authData.user, profile: profile, error: null };
     },
 
@@ -68,6 +108,8 @@
       if (client) {
         await client.auth.signOut();
       }
+      cachedUser = null;
+      cachedProfile = null;
       localStorage.removeItem('nstuans_mock_admin');
       window.location.href = '/admin/login.html';
     },
@@ -78,11 +120,24 @@
     getSession: async function () {
       const client = window.NSTUANS_Config?.getClient();
       if (!client) {
-        const mock = localStorage.getItem('nstuans_mock_admin');
-        return mock ? { user: JSON.parse(mock) } : null;
+        try {
+          const mock = localStorage.getItem('nstuans_mock_admin');
+          if (mock) {
+            const parsed = JSON.parse(mock);
+            cachedUser = parsed;
+            cachedProfile = parsed;
+            return { user: parsed };
+          }
+        } catch (e) {
+          return null;
+        }
+        return null;
       }
       const { data } = await client.auth.getSession();
-      return data?.session || null;
+      const session = data?.session || null;
+      cachedUser = session?.user || null;
+      if (!cachedUser) cachedProfile = null;
+      return session;
     },
 
     /**
@@ -91,12 +146,27 @@
     getAdminProfile: async function () {
       const client = window.NSTUANS_Config?.getClient();
       if (!client) {
-        const mock = localStorage.getItem('nstuans_mock_admin');
-        return mock ? JSON.parse(mock) : null;
+        try {
+          const mock = localStorage.getItem('nstuans_mock_admin');
+          if (mock) {
+            const parsed = JSON.parse(mock);
+            cachedUser = parsed;
+            cachedProfile = parsed;
+            return parsed;
+          }
+        } catch (e) {
+          return null;
+        }
+        return null;
       }
 
       const { data: { user } } = await client.auth.getUser();
-      if (!user) return null;
+      if (!user) {
+        cachedUser = null;
+        cachedProfile = null;
+        return null;
+      }
+      cachedUser = user;
 
       const { data: profile } = await client
         .from('admin_profiles')
@@ -105,7 +175,8 @@
         .eq('is_active', true)
         .single();
 
-      return profile;
+      cachedProfile = profile || null;
+      return cachedProfile;
     },
 
     /**

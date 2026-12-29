@@ -26,15 +26,16 @@
      */
     getMessages: async function () {
       const client = window.NSTUANS_Config?.getClient();
+      const session = client ? await window.NSTUANS_Auth?.getSession() : null;
 
-      if (client && window.NSTUANS_Auth?.isAuthenticated()) {
+      if (client && session) {
         try {
           const { data, error } = await client
             .from('contact_messages')
             .select('*')
             .order('created_at', { ascending: false });
 
-          if (!error && Array.isArray(data) && data.length > 0) {
+          if (!error && Array.isArray(data)) {
             this._syncLocal(data);
             return data;
           }
@@ -51,20 +52,28 @@
      */
     markAsRead: async function (id) {
       const client = window.NSTUANS_Config?.getClient();
+      const session = client ? await window.NSTUANS_Auth?.getSession() : null;
+      let dbSuccess = false;
 
-      if (client && window.NSTUANS_Auth?.isAuthenticated()) {
+      if (client && session) {
         try {
-          await client
+          const { error } = await client
             .from('contact_messages')
             .update({ is_read: true })
             .eq('id', id);
+
+          if (!error) {
+            dbSuccess = true;
+          } else {
+            console.warn('Supabase error marking message read:', error);
+          }
         } catch (err) {
           console.warn('Error marking message read in Supabase:', err);
         }
       }
 
       this._updateLocal(id, { is_read: true });
-      return { success: true };
+      return { success: true, dbSuccess: dbSuccess };
     },
 
     /**
@@ -72,20 +81,28 @@
      */
     archiveMessage: async function (id) {
       const client = window.NSTUANS_Config?.getClient();
+      const session = client ? await window.NSTUANS_Auth?.getSession() : null;
+      let dbSuccess = false;
 
-      if (client && window.NSTUANS_Auth?.isAuthenticated()) {
+      if (client && session) {
         try {
-          await client
+          const { error } = await client
             .from('contact_messages')
             .update({ is_archived: true })
             .eq('id', id);
+
+          if (!error) {
+            dbSuccess = true;
+          } else {
+            console.warn('Supabase error archiving message:', error);
+          }
         } catch (err) {
           console.warn('Error archiving message in Supabase:', err);
         }
       }
 
       this._updateLocal(id, { is_archived: true });
-      return { success: true };
+      return { success: true, dbSuccess: dbSuccess };
     },
 
     /**
@@ -93,13 +110,21 @@
      */
     deleteMessage: async function (id) {
       const client = window.NSTUANS_Config?.getClient();
+      const session = client ? await window.NSTUANS_Auth?.getSession() : null;
+      let dbSuccess = false;
 
-      if (client && window.NSTUANS_Auth?.isAuthenticated()) {
+      if (client && session) {
         try {
-          await client
+          const { error } = await client
             .from('contact_messages')
             .delete()
             .eq('id', id);
+
+          if (!error) {
+            dbSuccess = true;
+          } else {
+            console.warn('Supabase error deleting message:', error);
+          }
         } catch (err) {
           console.warn('Error deleting message in Supabase:', err);
         }
@@ -107,7 +132,7 @@
 
       const list = this._getLocal().filter(m => m.id !== id);
       this._syncLocal(list);
-      return { success: true };
+      return { success: true, dbSuccess: dbSuccess };
     },
 
     /**

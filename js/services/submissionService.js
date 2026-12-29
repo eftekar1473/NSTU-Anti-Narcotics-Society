@@ -65,25 +65,25 @@
 
       if (client) {
         try {
-          const { data, error } = await client
+          // Do NOT chain .select() here: RLS grants anon INSERT-only on contact_messages
+          const { error } = await client
             .from('contact_messages')
-            .insert([record])
-            .select();
+            .insert([record]);
 
           if (error) {
             console.error('Supabase error inserting contact message:', error);
             // Fallback to local storage persistence
             this._saveLocalMessage(record);
-            return { success: true, error: null };
+            return { success: true, dbSuccess: false, error: null };
           }
 
           // Also mirror to local cache for instant admin visibility
-          this._saveLocalMessage(data && data[0] ? data[0] : record);
-          return { success: true, error: null };
+          this._saveLocalMessage(record);
+          return { success: true, dbSuccess: true, error: null };
         } catch (err) {
           console.warn('Network exception during contact submission. Storing locally:', err);
           this._saveLocalMessage(record);
-          return { success: true, error: null };
+          return { success: true, dbSuccess: false, error: null };
         }
       } else {
         // Local persistence fallback
@@ -159,23 +159,23 @@
 
       if (client) {
         try {
-          const { data, error } = await client
+          // Do NOT chain .select() here: RLS grants anon INSERT-only on membership_applications
+          const { error } = await client
             .from('membership_applications')
-            .insert([record])
-            .select();
+            .insert([record]);
 
           if (error) {
             console.error('Supabase error inserting membership application:', error);
             this._saveLocalApplication(record);
-            return { success: true, error: null };
+            return { success: true, dbSuccess: false, error: null };
           }
 
-          this._saveLocalApplication(data && data[0] ? data[0] : record);
-          return { success: true, error: null };
+          this._saveLocalApplication(record);
+          return { success: true, dbSuccess: true, error: null };
         } catch (err) {
           console.warn('Network exception during application submission. Storing locally:', err);
           this._saveLocalApplication(record);
-          return { success: true, error: null };
+          return { success: true, dbSuccess: false, error: null };
         }
       } else {
         this._saveLocalApplication(record);

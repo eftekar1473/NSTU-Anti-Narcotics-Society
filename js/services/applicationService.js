@@ -31,15 +31,16 @@
      */
     getApplications: async function () {
       const client = window.NSTUANS_Config?.getClient();
+      const session = client ? await window.NSTUANS_Auth?.getSession() : null;
 
-      if (client && window.NSTUANS_Auth?.isAuthenticated()) {
+      if (client && session) {
         try {
           const { data, error } = await client
             .from('membership_applications')
             .select('*')
             .order('created_at', { ascending: false });
 
-          if (!error && Array.isArray(data) && data.length > 0) {
+          if (!error && Array.isArray(data)) {
             this._syncLocal(data);
             return data;
           }
@@ -68,7 +69,8 @@
       }
 
       const client = window.NSTUANS_Config?.getClient();
-      const currentUser = window.NSTUANS_Auth?.getUser();
+      const session = client ? await window.NSTUANS_Auth?.getSession() : null;
+      const currentUser = session?.user || window.NSTUANS_Auth?.getUser();
       const reviewedAt = new Date().toISOString();
 
       const updatePayload = {
@@ -77,13 +79,13 @@
         reviewed_at: reviewedAt
       };
 
-      if (currentUser && currentUser.id) {
+      if (client && session && currentUser && currentUser.id) {
         updatePayload.reviewed_by = currentUser.id;
       }
 
       let dbSuccess = false;
 
-      if (client && window.NSTUANS_Auth?.isAuthenticated()) {
+      if (client && session) {
         try {
           const { error } = await client
             .from('membership_applications')
