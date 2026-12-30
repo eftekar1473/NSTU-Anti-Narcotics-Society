@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Registration | NSTU Anti-Narcotics Society</title>
+  <meta name="description" content="Register for NSTU Anti-Narcotics Society (NSTUANS) events, cohorts, workshops, and tournaments.">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar-wrapper">
+    <nav class="navbar" aria-label="Main Navigation">
+      <a href="../index.html" class="nav-brand">
+        <img src="../assets/images/club logo.jpg" alt="NSTUANS Logo">
+        <div class="nav-brand-text">
+          <span class="nav-brand-title">NSTUANS</span>
+          <span class="nav-brand-subtitle">Anti-Narcotics Society</span>
+        </div>
+      </a>
+
+      <ul class="nav-menu">
+        <li class="nav-item nav-dropdown">
+          <a href="../about/index.html" class="nav-link nav-dropdown-toggle" id="aboutDropdownToggle" role="button" aria-haspopup="true" aria-expanded="false">
+            About
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9l6 6 6-6"/>
+            </svg>
+          </a>
+          <div class="dropdown-menu" aria-labelledby="aboutDropdownToggle">
+            <a href="../about/index.html" class="dropdown-item">Who We Are</a>
+            <a href="../about/mission.html" class="dropdown-item">Mission</a>
+            <a href="../about/vision.html" class="dropdown-item">Vision</a>
+            <a href="../about/history.html" class="dropdown-item">History</a>
+            <a href="../about/goals.html" class="dropdown-item">Goals</a>
+          </div>
+        </li>
+        <li class="nav-item"><a href="../events/index.html" class="nav-link active">Events</a></li>
+        <li class="nav-item"><a href="../leaders/index.html" class="nav-link">Leaders</a></li>
+        <li class="nav-item"><a href="../gallery/index.html" class="nav-link">Gallery</a></li>
+        <li class="nav-item"><a href="../contact/index.html" class="nav-link">Contact</a></li>
+        <li class="nav-item"><a href="../join-us/index.html" class="nav-link nav-link-cta">Join Us</a></li>
+      </ul>
+
+      <button class="nav-toggle-btn" aria-label="Toggle navigation menu" type="button">
+        <span class="nav-toggle-line"></span>
+        <span class="nav-toggle-line"></span>
+        <span class="nav-toggle-line"></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-nav-overlay" aria-hidden="true"></div>
+  <aside class="mobile-drawer" aria-label="Mobile Navigation">
+    <div>
+      <a href="../index.html" class="nav-brand">
+        <img src="../assets/images/club logo.jpg" alt="NSTUANS Logo">
+        <div class="nav-brand-text">
+          <span class="nav-brand-title">NSTUANS</span>
+          <span class="nav-brand-subtitle">Anti-Narcotics Society</span>
+        </div>
+      </a>
+
+      <ul class="mobile-nav-list">
+        <li class="mobile-nav-item mobile-dropdown">
+          <a href="#" class="mobile-nav-link mobile-dropdown-toggle">
+            About
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M6 9l6 6 6-6"/>
+            </svg>
+          </a>
+          <div class="mobile-dropdown-menu">
+            <a href="../about/index.html" class="mobile-dropdown-item">Who We Are</a>
+            <a href="../about/mission.html" class="mobile-dropdown-item">Mission</a>
+            <a href="../about/vision.html" class="mobile-dropdown-item">Vision</a>
+            <a href="../about/history.html" class="mobile-dropdown-item">History</a>
+            <a href="../about/goals.html" class="mobile-dropdown-item">Goals</a>
+          </div>
+        </li>
+        <li class="mobile-nav-item"><a href="../events/index.html" class="mobile-nav-link active">Events</a></li>
+        <li class="mobile-nav-item"><a href="../leaders/index.html" class="mobile-nav-link">Leaders</a></li>
+        <li class="mobile-nav-item"><a href="../gallery/index.html" class="mobile-nav-link">Gallery</a></li>
+        <li class="mobile-nav-item"><a href="../contact/index.html" class="mobile-nav-link">Contact</a></li>
+      </ul>
+    </div>
+    <div style="margin-top: 2rem;">
+      <a href="../join-us/index.html" class="btn btn-gold btn-block">Join Us</a>
+    </div>
+  </aside>
+
+  <main>
+    <!-- Hero Header -->
+    <section class="section-sm section-dark" style="background: linear-gradient(135deg, #102C2B 0%, #0A1E1D 100%); border-bottom: 3px solid var(--color-accent);">
+      <div class="container text-center">
+        <span class="section-eyebrow" id="reg-hero-eyebrow">Event Registration</span>
+        <h1 style="color: #ffffff; margin-bottom: 0.5rem;" id="reg-hero-title">Register Now</h1>
+        <p style="color: var(--color-accent); font-style: italic; font-size: 1.05rem;">"Say No to Drugs, Say Yes to Life."</p>
+      </div>
+    </section>
+
+    <!-- Breadcrumb -->
+    <div style="background-color: var(--color-bg-white); border-bottom: 1px solid var(--color-border); padding: 0.85rem 0;">
+      <div class="container flex items-center flex-wrap gap-2" style="font-size: 0.875rem;">
+        <a href="../index.html" style="color: var(--color-text-muted);">Home</a>
+        <span style="color: var(--color-text-subtle);">&rsaquo;</span>
+        <a href="../events/index.html" style="color: var(--color-text-muted);">Events</a>
+        <span style="color: var(--color-text-subtle);">&rsaquo;</span>
+        <a id="reg-breadcrumb-event" href="../events/index.html" style="color: var(--color-text-muted);">Event</a>
+        <span style="color: var(--color-text-subtle);">&rsaquo;</span>
+        <span id="reg-breadcrumb-action" style="color: var(--color-primary); font-weight: 600;">Registration</span>
+      </div>
+    </div>
+
+    <!-- Main Form Section (matches join-us/index.html aesthetic) -->
+    <section class="section section-subtle">
+      <div class="container" style="max-width: 780px;">
+
+        <!-- Compact Event Summary Banner -->
+        <div class="event-reg-summary" id="reg-event-summary" style="display: none;">
+          <img id="reg-event-cover" src="../assets/images/Event Opening Ceremony.jpeg" alt="Event Cover" class="event-reg-thumb">
+          <div style="min-width: 0;">
+            <span class="badge badge-gold" id="reg-event-category" style="margin-bottom: 0.3rem; display: none;">Event</span>
+            <h2 id="reg-event-title" style="font-size: 1.15rem; color: var(--color-primary); margin: 0;">Loading Event...</h2>
+            <div class="event-reg-meta">
+              <span id="reg-event-date">Date TBA</span>
+              <span id="reg-event-location">NSTU Campus</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Card -->
+        <div class="card event-reg-form-card">
+          <h3 id="reg-form-title" style="font-size: 1.45rem; color: var(--color-primary); margin-bottom: 0.45rem;">Loading Registration Form...</h3>
+          <p id="reg-form-description" style="font-size: 0.925rem; color: var(--color-text-muted); margin-bottom: 2rem;"></p>
+
+          <!-- Success Box -->
+          <div id="reg-success-box" class="alert alert-success" style="display: none; margin-bottom: 1.5rem;">
+            <div>
+              <strong>Registration Submitted!</strong>
+              <p id="reg-success-text" style="margin: 0.35rem 0 0; color: inherit;">Your registration has been received.</p>
+              <div style="margin-top: 1rem;">
+                <a id="reg-back-to-event" href="../events/index.html" class="btn btn-primary btn-sm">&larr; Back to Event Details</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Unavailable / Closed Notice -->
+          <div id="reg-unavailable-box" class="alert alert-warning" style="display: none;">
+            <div>
+              <strong>Registration Not Open:</strong> This event does not currently have an active registration form. You can return to the event page or apply for general society membership instead.
+              <div class="flex gap-2 flex-wrap" style="margin-top: 0.85rem;">
+                <a id="reg-unavail-back" href="../events/index.html" class="btn btn-outline btn-sm">&larr; Event Details</a>
+                <a href="../join-us/index.html" class="btn btn-gold btn-sm">Join Society</a>
+              </div>
+            </div>
+          </div>
+
+          <form id="dynamic-event-form" novalidate style="display: none;">
+            <!-- Anti-spam honeypot -->
+            <div style="display: none;" aria-hidden="true">
+              <input type="text" name="event_reg_trap" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div id="dynamic-fields-container"></div>
+
+            <button type="submit" id="reg-submit-btn" class="btn btn-gold btn-lg btn-block" style="margin-top: 0.75rem;">
+              Submit Registration
+            </button>
+          </form>
+        </div>
+
+        <p style="text-align: center; font-size: 0.8125rem; color: var(--color-text-subtle); margin-top: 1.75rem;">
+          Privacy Notice: Registration submissions are kept strictly confidential and accessible only to authorized NSTUANS administrators.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-brand-header">
+            <img src="../assets/images/club logo.jpg" alt="NSTUANS Logo" class="footer-brand-logo">
+            <span class="footer-brand-title">NSTUANS</span>
+          </div>
+          <p class="footer-motto">"Say No to Drugs, Say Yes to Life."</p>
+          <p style="font-size: 0.875rem;">Noakhali Science and Technology University Anti-Narcotics Society is dedicated to building a conscious, drug-free, and healthy campus community.</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Quick Links</h4>
+          <div class="footer-links">
+            <a href="../about/index.html">About Society</a>
+            <a href="../about/mission.html">Mission &amp; Vision</a>
+            <a href="../about/goals.html">Goals &amp; Research</a>
+            <a href="../events/index.html">Upcoming Events</a>
+            <a href="../gallery/index.html">Photo Gallery</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer-title">Community</h4>
+          <div class="footer-links">
+            <a href="../leaders/index.html">Advisory &amp; Committee</a>
+            <a href="../join-us/index.html">Apply for Membership</a>
+            <a href="../contact/index.html">Office Location</a>
+            <a href="../admin/login.html">Admin Portal</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer-title">Contact &amp; Campus</h4>
+          <p style="font-size: 0.875rem; margin-bottom: 0.5rem;">Noakhali Science and Technology University<br>Sonapur, Noakhali-3814, Bangladesh</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; <span id="current-year">2026</span> Noakhali Science and Technology University Anti-Narcotics Society (NSTUANS). All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/config/env.js"></script>
+  <script src="../js/config/supabase.js"></script>
+  <script src="../js/services/eventService.js"></script>
+  <script src="../js/components/navbar.js"></script>
+  <script src="../js/components/footer.js"></script>
+  <script src="../js/components/modal.js"></script>
+  <script src="../js/components/toast.js"></script>
+  <script src="../js/public/main.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      let activeEvent = null;
+      let activeSchema = [];
+
+      function buildFieldElement(q, idx) {
+        const group = document.createElement('div');
+        group.className = 'form-group';
+        group.dataset.fieldId = q.id;
+
+        const label = document.createElement('label');
+        label.className = 'form-label';
+        label.htmlFor = `field_${idx}`;
+        label.textContent = q.label;
+        if (q.required) {
+          const star = document.createElement('span');
+          star.className = 'required';
+          star.textContent = ' *';
+          label.appendChild(star);
+        }
+        group.appendChild(label);
+
+        if (q.description) {
+          const help = document.createElement('span');
+          help.className = 'dynamic-field-help';
+          help.textContent = q.description;
+          group.appendChild(help);
+        }
+
+        if (q.type === 'textarea') {
+          const ta = document.createElement('textarea');
+          ta.id = `field_${idx}`;
+          ta.name = q.id;
+          ta.className = 'form-control';
+          ta.rows = 4;
+          ta.placeholder = q.placeholder || '';
+          if (q.required) ta.required = true;
+          group.appendChild(ta);
+        } else if (q.type === 'select') {
+          const sel = document.createElement('select');
+          sel.id = `field_${idx}`;
+          sel.name = q.id;
+          sel.className = 'form-control';
+          if (q.required) sel.required = true;
+          const emptyOpt = document.createElement('option');
+          emptyOpt.value = '';
+          emptyOpt.textContent = 'Select an option...';
+          sel.appendChild(emptyOpt);
+          (q.options || []).forEach(optText => {
+            const opt = document.createElement('option');
+            opt.value = optText;
+            opt.textContent = optText;
+            sel.appendChild(opt);
+          });
+          group.appendChild(sel);
+        } else if (q.type === 'radio' || q.type === 'checkbox') {
+          const list = document.createElement('div');
+          list.className = 'dynamic-choice-list';
+          (q.options || []).forEach((optText, oIdx) => {
+            const item = document.createElement('label');
+            item.className = 'dynamic-choice-item';
+            const input = document.createElement('input');
+            input.type = q.type;
+            input.name = q.id;
+            input.id = `field_${idx}_${oIdx}`;
+            input.value = optText;
+            const span = document.createElement('span');
+            span.textContent = optText;
+            item.appendChild(input);
+            item.appendChild(span);
+            list.appendChild(item);
+          });
+          group.appendChild(list);
+        } else {
+          const input = document.createElement('input');
+          input.type = q.type || 'text';
+          input.id = `field_${idx}`;
+          input.name = q.id;
+          input.className = 'form-control';
+          input.placeholder = q.placeholder || '';
+          if (q.required) input.required = true;
+          group.appendChild(input);
+        }
+
+        const errEl = document.createElement('span');
+        errEl.className = 'form-error';
+        errEl.id = `err_${idx}`;
+        errEl.style.display = 'none';
+        group.appendChild(errEl);
+
+        return group;
+      }
+
+      async function initRegistrationPage() {
+        const params = new URLSearchParams(window.location.search);
+        const slug = params.get('slug') || '';
+        const detailsHref = slug ? `../events/details.html?slug=${encodeURIComponent(slug)}` : '../events/index.html';
+
+        document.getElementById('reg-back-to-event').href = detailsHref;
+        document.getElementById('reg-unavail-back').href = detailsHref;
+        document.getElementById('reg-breadcrumb-event').href = detailsHref;
+
+        const { data: eventData } = await window.NSTUANS_EventService.getEventBySlug(slug);
+        if (!eventData || (slug && eventData.slug !== slug && String(eventData.id || '').startsWith('fallback-'))) {
+          document.getElementById('reg-form-title').textContent = 'Event Not Found';
+          document.getElementById('reg-unavailable-box').style.display = 'flex';
+          return;
+        }
+
+        activeEvent = eventData;
+        activeSchema = window.NSTUANS_EventService.normalizeFormSchema(eventData.form_schema);
+
+        const ctaLabel = String(eventData.cta_label || 'Event Registration').trim();
+        const formTitle = String(eventData.form_title || `${eventData.title} — ${ctaLabel}`).trim();
+        const formDesc = String(eventData.form_description || eventData.short_description || '').trim();
+        const submitLabel = String(eventData.form_submit_label || 'Submit Registration').trim();
+
+        document.title = `${formTitle} | NSTUANS`;
+        document.getElementById('reg-hero-eyebrow').textContent = eventData.category || 'Event Registration';
+        document.getElementById('reg-hero-title').textContent = ctaLabel;
+        document.getElementById('reg-breadcrumb-event').textContent = eventData.title;
+        document.getElementById('reg-breadcrumb-action').textContent = ctaLabel;
+
+        // Populate event summary banner
+        const summary = document.getElementById('reg-event-summary');
+        const safeCover = window.NSTUANS_EventService.getSafeImageUrl(eventData.cover_image, '../');
+        document.getElementById('reg-event-cover').src = safeCover || '../assets/images/Event Opening Ceremony.jpeg';
+        document.getElementById('reg-event-title').textContent = eventData.title;
+        document.getElementById('reg-event-date').textContent = eventData.start_datetime
+          ? new Date(eventData.start_datetime).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
+          : 'Date TBA';
+        document.getElementById('reg-event-location').textContent = eventData.location || 'NSTU Campus';
+        if (eventData.category) {
+          const catBadge = document.getElementById('reg-event-category');
+          catBadge.textContent = eventData.category;
+          catBadge.style.display = 'inline-flex';
+        }
+        summary.style.display = 'flex';
+
+        document.getElementById('reg-form-title').textContent = formTitle;
+        document.getElementById('reg-form-description').textContent = formDesc;
+
+        if (!eventData.registration_enabled || activeSchema.length === 0) {
+          document.getElementById('reg-unavailable-box').style.display = 'flex';
+          return;
+        }
+
+        const fieldsWrap = document.getElementById('dynamic-fields-container');
+        fieldsWrap.innerHTML = '';
+        activeSchema.forEach((q, idx) => fieldsWrap.appendChild(buildFieldElement(q, idx)));
+
+        document.getElementById('reg-submit-btn').textContent = submitLabel;
+        document.getElementById('dynamic-event-form').style.display = 'block';
+      }
+
+      async function handleFormSubmit(e) {
+        e.preventDefault();
+        if (!activeEvent) return;
+
+        // Honeypot check
+        const trap = e.target.querySelector('[name="event_reg_trap"]');
+        if (trap && trap.value) return;
+
+        let isValid = true;
+        const responses = {};
+        let applicantName = '';
+        let applicantEmail = '';
+
+        activeSchema.forEach((q, idx) => {
+          const errEl = document.getElementById(`err_${idx}`);
+          if (errEl) { errEl.style.display = 'none'; errEl.textContent = ''; }
+
+          let value = '';
+          if (q.type === 'radio') {
+            const checked = e.target.querySelector(`input[name="${CSS.escape(q.id)}"]:checked`);
+            value = checked ? checked.value : '';
+          } else if (q.type === 'checkbox') {
+            const checked = Array.from(e.target.querySelectorAll(`input[name="${CSS.escape(q.id)}"]:checked`));
+            value = checked.map(c => c.value);
+          } else {
+            const input = document.getElementById(`field_${idx}`);
+            value = input ? input.value.trim() : '';
+          }
+
+          const isEmpty = Array.isArray(value) ? value.length === 0 : !String(value).trim();
+
+          if (q.required && isEmpty) {
+            isValid = false;
+            if (errEl) {
+              errEl.textContent = `Please fill out "${q.label}".`;
+              errEl.style.display = 'block';
+            }
+          } else if (!isEmpty && q.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+            isValid = false;
+            if (errEl) {
+              errEl.textContent = 'Please enter a valid email address.';
+              errEl.style.display = 'block';
+            }
+          }
+
+          responses[q.label] = value;
+
+          const lowerLabel = q.label.toLowerCase();
+          if (!applicantName && typeof value === 'string' && value && (lowerLabel.includes('name') || idx === 0)) {
+            applicantName = value;
+          }
+          if (!applicantEmail && typeof value === 'string' && value && (q.type === 'email' || lowerLabel.includes('email'))) {
+            applicantEmail = value;
+          }
+        });
+
+        if (!isValid) {
+          NSTUANS_Toast.error('Please check the highlighted required fields.');
+          return;
+        }
+
+        const submitBtn = document.getElementById('reg-submit-btn');
+        const originalText = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting...';
+
+        try {
+          await window.NSTUANS_EventService.submitEventRegistration({
+            eventId: activeEvent.id,
+            eventTitle: activeEvent.title,
+            eventSlug: activeEvent.slug,
+            responses,
+            applicantName,
+            applicantEmail
+          });
+
+          document.getElementById('dynamic-event-form').style.display = 'none';
+          document.getElementById('reg-success-text').textContent =
+            activeEvent.form_success_message || 'Thank you! Your registration has been submitted successfully.';
+          document.getElementById('reg-success-box').style.display = 'flex';
+          NSTUANS_Toast.success('Registration submitted successfully!');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (err) {
+          console.error('Event registration submission error:', err);
+          NSTUANS_Toast.error('Could not submit registration: ' + (err.message || 'Please try again.'));
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        initRegistrationPage();
+        document.getElementById('dynamic-event-form').addEventListener('submit', handleFormSubmit);
+      });
+    })();
+  </script>
+</body>
+</html>

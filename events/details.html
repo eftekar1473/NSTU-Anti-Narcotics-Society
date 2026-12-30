@@ -192,7 +192,7 @@
               </div>
 
               <div class="flex flex-col gap-3">
-                <a href="../join-us/index.html" class="btn btn-gold btn-block">Join Society</a>
+                <a id="event-cta-btn" href="../join-us/index.html" class="btn btn-gold btn-block">Join Society</a>
                 <button type="button" class="btn btn-outline btn-block" onclick="copyEventShareLink()">Share Event URL</button>
               </div>
             </div>
@@ -267,8 +267,10 @@
           document.title = `${eventData.title} | NSTUANS Events`;
           document.getElementById('breadcrumb-title').textContent = eventData.title;
           document.getElementById('event-title').textContent = eventData.title;
-          document.getElementById('event-cover-img').src = eventData.cover_image || '../assets/images/Event Opening Ceremony.jpeg';
-          
+
+          const safeCover = window.NSTUANS_EventService.getSafeImageUrl(eventData.cover_image, '../');
+          document.getElementById('event-cover-img').src = safeCover || '../assets/images/Event Opening Ceremony.jpeg';
+
           const formattedDate = eventData.start_datetime ? new Date(eventData.start_datetime).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : 'Date TBA';
           const formattedTime = eventData.start_datetime ? new Date(eventData.start_datetime).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }) : 'Time TBA';
 
@@ -278,6 +280,46 @@
           document.getElementById('event-status-badge').textContent = eventData.status === 'published' ? 'Published Event' : 'Event';
           if (eventData.category) {
             document.getElementById('event-category-badge').textContent = eventData.category;
+          }
+
+          // Render custom event description safely when loaded from Supabase/localStorage
+          const descContainer = document.getElementById('event-description');
+          if (descContainer && eventData.description && !String(eventData.id || '').startsWith('fallback-')) {
+            descContainer.innerHTML = '';
+            String(eventData.description).split(/\n\s*\n/).forEach(para => {
+              const trimmed = para.trim();
+              if (!trimmed) return;
+              const p = document.createElement('p');
+              p.style.cssText = 'font-size: 1.05rem; line-height: 1.7; margin-bottom: 1.25rem; white-space: pre-line;';
+              p.textContent = trimmed;
+              descContainer.appendChild(p);
+            });
+          }
+
+          // Dynamic Action Button (e.g. Join Cohort, Team Registration, Register Now, Join Society)
+          const ctaBtn = document.getElementById('event-cta-btn');
+          if (ctaBtn) {
+            const ctaLabel = String(eventData.cta_label || 'Join Society').trim();
+            ctaBtn.textContent = ctaLabel;
+
+            const customUrl = String(eventData.cta_url || '').trim();
+            const isSafeCustomUrl = /^https?:\/\//i.test(customUrl) || customUrl.startsWith('/') || customUrl.startsWith('../');
+
+            if (eventData.registration_enabled) {
+              ctaBtn.href = `../events/register.html?slug=${encodeURIComponent(eventData.slug || slug)}`;
+              ctaBtn.removeAttribute('target');
+              ctaBtn.removeAttribute('rel');
+            } else if (isSafeCustomUrl) {
+              ctaBtn.href = customUrl;
+              if (/^https?:\/\//i.test(customUrl)) {
+                ctaBtn.target = '_blank';
+                ctaBtn.rel = 'noopener noreferrer';
+              }
+            } else {
+              ctaBtn.href = '../join-us/index.html';
+              ctaBtn.removeAttribute('target');
+              ctaBtn.removeAttribute('rel');
+            }
           }
         }
       } catch (err) {

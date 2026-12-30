@@ -46,7 +46,7 @@
         <li class="admin-nav-item">
           <a href="../admin/leaders.html" class="admin-nav-link">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            <span>Leaders & Advisory</span>
+            <span>Leaders &amp; Advisory</span>
           </a>
         </li>
         <li class="admin-nav-item">
@@ -56,7 +56,7 @@
           </a>
         </li>
 
-        <li class="admin-nav-heading">Submissions & Inquiries</li>
+        <li class="admin-nav-heading">Submissions &amp; Inquiries</li>
         <li class="admin-nav-item">
           <a href="../admin/applications.html" class="admin-nav-link">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
@@ -70,11 +70,11 @@
           </a>
         </li>
 
-        <li class="admin-nav-heading">System & Config</li>
+        <li class="admin-nav-heading">System &amp; Config</li>
         <li class="admin-nav-item">
           <a href="../admin/settings.html" class="admin-nav-link">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-            <span>Settings & Content</span>
+            <span>Settings &amp; Content</span>
           </a>
         </li>
       </ul>
@@ -107,126 +107,218 @@
       </header>
 
       <div class="admin-content-area">
-        <div class="flex justify-between items-center" style="margin-bottom: 2rem;">
+        <div class="flex justify-between items-center flex-wrap gap-4" style="margin-bottom: 1.5rem;">
           <div>
-            <h1 style="font-size: 1.5rem; color: var(--color-primary); margin-bottom: 0.25rem;">Society Events & Seminars</h1>
-            <p style="font-size: 0.875rem; color: var(--color-text-muted); margin: 0;">Publish, update, or archive university anti-narcotics events and workshops.</p>
+            <h1 style="font-size: 1.5rem; color: var(--color-primary); margin-bottom: 0.25rem;">Society Events &amp; Registration Forms</h1>
+            <p style="font-size: 0.875rem; color: var(--color-text-muted); margin: 0;">Upload cover photos, customize each event's action button, build Google Forms-style registration forms, and review responses.</p>
           </div>
-          <button type="button" class="btn btn-gold btn-sm" id="btn-create-event">+ Create New Event</button>
+          <div class="flex gap-2">
+            <a href="../events/index.html" target="_blank" class="btn btn-outline btn-sm">Preview Events</a>
+            <button type="button" class="btn btn-gold btn-sm" id="btn-create-event">+ Create New Event</button>
+          </div>
+        </div>
+
+        <!-- Migration Notice (shown only if legacy schema detected) -->
+        <div class="alert alert-warning" id="event-schema-warning" style="display: none; margin-bottom: 1.25rem;">
+          <div>
+            <strong>Database Update Recommended:</strong> Please run <code>supabase/migrations/20261230000001_event_forms_and_registrations.sql</code> in your Supabase SQL Editor to enable dynamic CTA buttons, custom Google Forms-style registration forms, and response storage.
+          </div>
         </div>
 
         <!-- Events Table Card -->
         <div class="data-card">
           <div class="data-card-header">
             <h3 class="data-card-title">Events Catalog</h3>
-            <span class="badge badge-green" id="events-count-badge">3 Published</span>
+            <span class="badge badge-green" id="events-count-badge">0 Published</span>
           </div>
           <div class="table-responsive">
             <table class="admin-table">
               <thead>
                 <tr>
-                  <th>Event Title</th>
-                  <th>Date & Time</th>
-                  <th>Location</th>
+                  <th>Event</th>
+                  <th>Date &amp; Time</th>
+                  <th>Button &amp; Form</th>
                   <th>Status</th>
                   <th>Actions</th>
                 </tr>
               </thead>
               <tbody id="events-table-body">
-                <!-- Dynamically populated or verified fallback -->
-                <tr data-event-id="evt-1">
-                  <td><strong>Annual Campus Anti-Drug Awareness Rally</strong></td>
-                  <td>Nov 15, 2026 &bull; 10:00 AM</td>
-                  <td>Central Auditorium</td>
-                  <td><span class="status-pill published"><span class="status-dot"></span> Published</span></td>
-                  <td>
-                    <div class="table-actions">
-                      <button class="btn-table-action" onclick="editEvent('campus-awareness-rally')">Edit</button>
-                      <button class="btn-table-action delete" onclick="deleteEvent('evt-1', 'Annual Campus Anti-Drug Awareness Rally')">Delete</button>
-                    </div>
-                  </td>
-                </tr>
-                <tr data-event-id="evt-2">
-                  <td><strong>Keynote Seminar: Youth Health & Narcotics Prevention</strong></td>
-                  <td>Dec 02, 2026 &bull; 3:00 PM</td>
-                  <td>Seminar Hall</td>
-                  <td><span class="status-pill published"><span class="status-dot"></span> Published</span></td>
-                  <td>
-                    <div class="table-actions">
-                      <button class="btn-table-action" onclick="editEvent('keynote-seminar-youth-health')">Edit</button>
-                      <button class="btn-table-action delete" onclick="deleteEvent('evt-2', 'Keynote Seminar')">Delete</button>
-                    </div>
-                  </td>
-                </tr>
-                <tr data-event-id="evt-3">
-                  <td><strong>Inter-Department Poster & Research Exhibition</strong></td>
-                  <td>Dec 18, 2026 &bull; 11:00 AM</td>
-                  <td>Academic Building 1</td>
-                  <td><span class="status-pill published"><span class="status-dot"></span> Published</span></td>
-                  <td>
-                    <div class="table-actions">
-                      <button class="btn-table-action" onclick="editEvent('inter-department-poster-exhibition')">Edit</button>
-                      <button class="btn-table-action delete" onclick="deleteEvent('evt-3', 'Poster Exhibition')">Delete</button>
-                    </div>
-                  </td>
+                <tr>
+                  <td colspan="5" style="text-align:center; padding:2rem; color:var(--color-text-muted);">Loading events...</td>
                 </tr>
               </tbody>
             </table>
           </div>
         </div>
-
       </div>
     </main>
   </div>
 
-  <!-- Create/Edit Event Modal -->
+  <!-- Create/Edit Event & Form Builder Modal -->
   <div class="modal-backdrop" id="event-editor-modal" role="dialog" aria-modal="true" aria-hidden="true">
-    <div class="modal-dialog" style="max-width: 650px;">
+    <div class="modal-dialog" style="max-width: 820px; max-height: 92vh; overflow-y: auto;">
       <div class="modal-header">
         <h3 class="modal-title" id="event-modal-title">Create New Event</h3>
         <button class="modal-close-btn" type="button" data-modal-dismiss>&times;</button>
       </div>
       <div class="modal-body">
-        <form id="event-form">
-          <div class="form-group">
-            <label class="form-label" for="evt-title">Event Title <span class="required">*</span></label>
-            <input type="text" id="evt-title" class="form-control" placeholder="e.g. Youth Health Awareness Rally" required>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="evt-slug">URL Slug <span class="required">*</span></label>
-            <input type="text" id="evt-slug" class="form-control" placeholder="e.g. youth-health-awareness-rally" required>
-          </div>
-          <div class="grid grid-cols-2 gap-4">
+        <!-- Modal Tabs -->
+        <div class="editor-tabs" role="tablist">
+          <button type="button" class="editor-tab-btn active" data-editor-tab="details" role="tab">
+            1. Event Details &amp; Button
+          </button>
+          <button type="button" class="editor-tab-btn" data-editor-tab="form" role="tab">
+            2. Registration Form Builder <span class="badge badge-gold" id="builder-q-count-badge" style="margin-left:0.25rem;">0</span>
+          </button>
+        </div>
+
+        <form id="event-form" onsubmit="return false;">
+          <!-- TAB 1: EVENT DETAILS -->
+          <div id="tab-panel-details">
+            <!-- Cover Image Upload + Preview (mirrors Leaders upload UX) -->
             <div class="form-group">
-              <label class="form-label" for="evt-date">Start Date & Time <span class="required">*</span></label>
-              <input type="datetime-local" id="evt-date" class="form-control" required>
+              <label class="form-label" for="evt-cover-file">Event Cover Image</label>
+              <div class="event-cover-preview-wrap" id="evt-cover-preview-wrap">
+                <div class="event-cover-preview-empty" id="evt-cover-placeholder">
+                  No cover image selected yet.<br>Choose an image file or paste an image URL below.
+                </div>
+                <img id="evt-cover-preview-img" src="" alt="Event Cover Preview" style="display: none;">
+              </div>
+              <div class="flex gap-2 flex-wrap items-center" style="margin-bottom: 0.5rem;">
+                <input type="file" id="evt-cover-file" accept="image/jpeg,image/png,image/webp" class="form-control" style="flex: 1; padding: 0.45rem;">
+                <button type="button" class="btn btn-outline btn-sm" id="btn-remove-cover">Remove Image</button>
+              </div>
+              <input type="text" id="evt-cover" class="form-control" placeholder="Or paste image URL (auto-filled after upload)">
+              <small style="color: var(--color-text-muted); margin-top: 0.25rem; display: block;">JPG, PNG, or WebP (max 10 MB). Uploaded directly to Supabase Storage (<code>event-images</code>).</small>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div class="form-group">
+                <label class="form-label" for="evt-title">Event Title <span class="required">*</span></label>
+                <input type="text" id="evt-title" class="form-control" placeholder="e.g. NSTU Sports Tournament 2026" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="evt-slug">URL Slug <span class="required">*</span></label>
+                <input type="text" id="evt-slug" class="form-control" placeholder="e.g. nstu-sports-tournament-2026" required>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div class="form-group">
+                <label class="form-label" for="evt-date">Start Date &amp; Time <span class="required">*</span></label>
+                <input type="datetime-local" id="evt-date" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="evt-location">Location <span class="required">*</span></label>
+                <input type="text" id="evt-location" class="form-control" placeholder="e.g. Central Field, NSTU" required>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div class="form-group">
+                <label class="form-label" for="evt-category">Category Badge</label>
+                <input type="text" id="evt-category" class="form-control" list="evt-category-list" placeholder="e.g. Sports Tournament">
+                <datalist id="evt-category-list">
+                  <option value="Campus Advocacy"></option>
+                  <option value="Cohort"></option>
+                  <option value="Sports Tournament"></option>
+                  <option value="Scientific Seminar"></option>
+                  <option value="Workshop"></option>
+                  <option value="Student Competition"></option>
+                </datalist>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="evt-status">Publication Status</label>
+                <select id="evt-status" class="form-control">
+                  <option value="published">Published</option>
+                  <option value="draft">Draft (Private)</option>
+                  <option value="archived">Archived</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Dynamic Action Button Control -->
+            <div style="background: var(--color-bg-light); border: 1px solid var(--color-border-dark); border-left: 4px solid var(--color-accent); border-radius: var(--radius-md); padding: 1rem 1.15rem; margin-bottom: 1.25rem;">
+              <div class="form-group" style="margin-bottom: 0.75rem;">
+                <label class="form-label" for="evt-cta-label">Action Button Text (shown on Event Details page)</label>
+                <input type="text" id="evt-cta-label" class="form-control" value="Join Society" placeholder="e.g. Join Cohort / Team Registration">
+                <div class="cta-preset-chips">
+                  <button type="button" class="cta-preset-chip" data-cta-preset="Join Society">Join Society</button>
+                  <button type="button" class="cta-preset-chip" data-cta-preset="Join Cohort">Join Cohort</button>
+                  <button type="button" class="cta-preset-chip" data-cta-preset="Team Registration">Team Registration</button>
+                  <button type="button" class="cta-preset-chip" data-cta-preset="Register Now">Register Now</button>
+                  <button type="button" class="cta-preset-chip" data-cta-preset="Book a Seat">Book a Seat</button>
+                </div>
+              </div>
+
+              <label class="form-check" style="margin-bottom: 0.6rem;">
+                <input type="checkbox" id="evt-reg-enabled">
+                <span class="form-check-label"><strong>Enable Custom Registration Form</strong> (Clicking the button opens this event's custom form from Tab 2)</span>
+              </label>
+
+              <div class="form-group" id="evt-cta-url-wrap" style="margin-bottom: 0;">
+                <label class="form-label" for="evt-cta-url" style="font-size: 0.8125rem;">Fallback Button Link (Optional — leave empty to use Join Society page)</label>
+                <input type="text" id="evt-cta-url" class="form-control" placeholder="e.g. https://... or leave blank for ../join-us/index.html">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="evt-short-desc">Short Summary <span class="required">*</span></label>
+              <textarea id="evt-short-desc" class="form-control" rows="2" placeholder="Brief event description shown on event cards..." required></textarea>
             </div>
             <div class="form-group">
-              <label class="form-label" for="evt-location">Location <span class="required">*</span></label>
-              <input type="text" id="evt-location" class="form-control" placeholder="e.g. Central Auditorium, NSTU" required>
+              <label class="form-label" for="evt-desc">Full Details &amp; Agenda <span class="required">*</span></label>
+              <textarea id="evt-desc" class="form-control" rows="4" placeholder="Detailed event schedule, rules, and speaker notes..." required></textarea>
             </div>
           </div>
-          <div class="grid grid-cols-2 gap-4">
-            <div class="form-group">
-              <label class="form-label" for="evt-status">Publication Status</label>
-              <select id="evt-status" class="form-control">
-                <option value="published">Published</option>
-                <option value="draft">Draft (Private)</option>
-                <option value="archived">Archived</option>
-              </select>
+
+          <!-- TAB 2: GOOGLE FORMS-STYLE REGISTRATION FORM BUILDER -->
+          <div id="tab-panel-form" style="display: none;">
+            <div class="gforms-builder">
+              <div class="gforms-toolbar">
+                <div class="gforms-templates">
+                  <span style="font-size: 0.78rem; font-weight: 700; color: var(--color-text-muted); margin-right: 0.25rem;">Templates:</span>
+                  <button type="button" class="cta-preset-chip" data-load-template="cohort">Cohort</button>
+                  <button type="button" class="cta-preset-chip" data-load-template="team">Team Registration</button>
+                  <button type="button" class="cta-preset-chip" data-load-template="workshop">Workshop</button>
+                  <button type="button" class="cta-preset-chip" id="btn-clear-form-questions" style="color: var(--color-danger);">Clear All</button>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-toggle-form-preview">Preview Form</button>
+              </div>
+
+              <!-- Edit View -->
+              <div id="gforms-edit-view">
+                <div class="gforms-header-card" style="margin-bottom: 1rem;">
+                  <div class="form-group" style="margin-bottom: 0.75rem;">
+                    <label class="form-label" for="evt-form-title">Form Title</label>
+                    <input type="text" id="evt-form-title" class="form-control" placeholder="e.g. Cohort 3 Registration Form" style="font-size: 1.05rem; font-weight: 600;">
+                  </div>
+                  <div class="form-group" style="margin-bottom: 0.75rem;">
+                    <label class="form-label" for="evt-form-desc">Form Description / Instructions</label>
+                    <textarea id="evt-form-desc" class="form-control" rows="2" placeholder="Explain eligibility, deadlines, or instructions for applicants..."></textarea>
+                  </div>
+                  <div class="grid grid-cols-2 gap-4">
+                    <div class="form-group" style="margin-bottom: 0;">
+                      <label class="form-label" for="evt-form-submit-label">Submit Button Text</label>
+                      <input type="text" id="evt-form-submit-label" class="form-control" value="Submit Registration" placeholder="Submit Registration">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                      <label class="form-label" for="evt-form-success">Success Message</label>
+                      <input type="text" id="evt-form-success" class="form-control" value="Thank you! Your registration has been submitted successfully." placeholder="Shown after user submits">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="gforms-question-list" id="gforms-question-list"></div>
+
+                <button type="button" class="btn btn-outline btn-block" id="btn-add-question" style="margin-top: 0.9rem; border-style: dashed; border-width: 2px;">
+                  + Add Question
+                </button>
+              </div>
+
+              <!-- Live Preview View -->
+              <div id="gforms-preview-view" style="display: none;"></div>
             </div>
-            <div class="form-group">
-              <label class="form-label" for="evt-cover">Cover Image Path / URL</label>
-              <input type="text" id="evt-cover" class="form-control" value="/assets/images/Event Opening Ceremony.jpeg">
-            </div>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="evt-short-desc">Short Summary <span class="required">*</span></label>
-            <textarea id="evt-short-desc" class="form-control" rows="2" placeholder="Brief event description..." required></textarea>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="evt-desc">Full Details & Agenda <span class="required">*</span></label>
-            <textarea id="evt-desc" class="form-control" rows="4" placeholder="Detailed event schedule and speaker notes..." required></textarea>
           </div>
         </form>
       </div>
@@ -237,24 +329,104 @@
     </div>
   </div>
 
+  <!-- Event Responses Modal -->
+  <div class="modal-backdrop" id="responses-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-dialog" style="max-width: 900px; max-height: 92vh; overflow-y: auto;">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="responses-modal-title">Event Responses</h3>
+          <p id="responses-modal-subtitle" style="font-size: 0.8125rem; color: var(--color-text-muted); margin: 0;"></p>
+        </div>
+        <button class="modal-close-btn" type="button" data-modal-dismiss>&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="flex flex-wrap justify-between items-center gap-3" style="margin-bottom: 1rem;">
+          <div class="flex gap-2" id="resp-filter-group">
+            <button type="button" class="btn btn-primary btn-sm resp-filter-btn" data-resp-filter="all">All</button>
+            <button type="button" class="btn btn-outline btn-sm resp-filter-btn" data-resp-filter="pending">Pending</button>
+            <button type="button" class="btn btn-outline btn-sm resp-filter-btn" data-resp-filter="approved">Approved</button>
+            <button type="button" class="btn btn-outline btn-sm resp-filter-btn" data-resp-filter="rejected">Rejected</button>
+          </div>
+          <div class="flex gap-2 items-center">
+            <input type="text" id="resp-search" class="form-control" placeholder="Search responses..." style="width: 200px; padding: 0.4rem 0.7rem;">
+            <button type="button" class="btn btn-outline btn-sm" id="btn-export-csv">Export CSV</button>
+          </div>
+        </div>
+
+        <div id="responses-list-wrap"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" type="button" data-modal-dismiss>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Single Response Detail Modal -->
+  <div class="modal-backdrop" id="response-detail-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-dialog" style="max-width: 620px; max-height: 92vh; overflow-y: auto;">
+      <div class="modal-header">
+        <h3 class="modal-title">Submission Details</h3>
+        <button class="modal-close-btn" type="button" data-modal-dismiss>&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="flex justify-between items-center" style="margin-bottom: 0.75rem;">
+          <strong id="rd-name" style="color: var(--color-primary); font-size: 1.05rem;">Applicant</strong>
+          <span id="rd-status-pill" class="status-pill pending"><span class="status-dot"></span> Pending</span>
+        </div>
+        <div id="rd-fields-container" class="response-detail-grid"></div>
+        <div class="form-group">
+          <label class="form-label" for="rd-admin-notes">Internal Admin Notes (Private)</label>
+          <textarea id="rd-admin-notes" class="form-control" rows="2" placeholder="Optional review comments..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-danger btn-sm" type="button" id="rd-btn-reject">Reject</button>
+        <button class="btn btn-outline btn-sm" type="button" data-modal-dismiss>Close</button>
+        <button class="btn btn-gold btn-sm" type="button" id="rd-btn-approve">Approve</button>
+      </div>
+    </div>
+  </div>
+
   <script src="../js/config/env.js"></script>
   <script src="../js/config/supabase.js"></script>
   <script src="../js/services/auth.js"></script>
+  <script src="../js/services/eventService.js"></script>
   <script src="../js/components/modal.js"></script>
   <script src="../js/components/toast.js"></script>
   <script src="../js/admin/adminApp.js"></script>
   <script>
     let editingEventId = null;
     let loadedEvents = [];
+    let pendingCoverFile = null;
+    let formQuestions = [];
+    let isPreviewMode = false;
+    let isSaving = false;
+
+    let responseCountsMap = {};
+    let activeResponsesEvent = null;
+    let activeResponsesList = [];
+    let activeRespFilter = 'all';
+    let selectedResponseId = null;
 
     function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, c => ({
+      return String(str ?? '').replace(/[&<>"']/g, c => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[c]));
     }
 
     function escapeJsAttr(str) {
-      return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+      return String(str ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    function isMissingColumnError(err) {
+      const msg = String(err?.message || err?.details || '').toLowerCase();
+      return err?.code === 'PGRST204' ||
+        err?.code === '42703' ||
+        msg.includes('cta_label') ||
+        msg.includes('registration_enabled') ||
+        msg.includes('form_schema') ||
+        msg.includes('form_title') ||
+        msg.includes('category');
     }
 
     function formatEventDate(iso) {
@@ -263,6 +435,246 @@
       if (isNaN(d.getTime())) return iso;
       return d.toLocaleDateString(undefined, { month: 'short', day: '2-digit', year: 'numeric' }) +
         ' &bull; ' + d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+    }
+
+    function generateQuestionId() {
+      return 'q_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+    }
+
+    function updateCoverPreview(src) {
+      const img = document.getElementById('evt-cover-preview-img');
+      const ph = document.getElementById('evt-cover-placeholder');
+      const safe = window.NSTUANS_EventService.getSafeImageUrl(src, '../');
+      if (safe) {
+        img.src = safe;
+        img.style.display = 'block';
+        ph.style.display = 'none';
+      } else {
+        img.src = '';
+        img.style.display = 'none';
+        ph.style.display = 'block';
+      }
+    }
+
+    function switchEditorTab(tabName) {
+      document.querySelectorAll('.editor-tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.editorTab === tabName);
+      });
+      document.getElementById('tab-panel-details').style.display = tabName === 'details' ? 'block' : 'none';
+      document.getElementById('tab-panel-form').style.display = tabName === 'form' ? 'block' : 'none';
+      if (tabName === 'form') {
+        if (isPreviewMode) renderFormPreview();
+        else renderQuestionBuilder();
+      }
+    }
+
+    function syncCtaUrlVisibility() {
+      const enabled = document.getElementById('evt-reg-enabled').checked;
+      document.getElementById('evt-cta-url-wrap').style.display = enabled ? 'none' : 'block';
+    }
+
+    function updateBuilderCountBadge() {
+      const badge = document.getElementById('builder-q-count-badge');
+      if (badge) badge.textContent = formQuestions.length;
+    }
+
+    function renderQuestionBuilder() {
+      updateBuilderCountBadge();
+      const listEl = document.getElementById('gforms-question-list');
+      if (!listEl) return;
+
+      if (formQuestions.length === 0) {
+        listEl.innerHTML = `
+          <div class="gforms-empty-state">
+            No questions added yet.<br>
+            Click <strong>+ Add Question</strong> below or choose a quick template above (<em>Cohort</em>, <em>Team Registration</em>, <em>Workshop</em>).
+          </div>
+        `;
+        return;
+      }
+
+      const fieldTypes = window.NSTUANS_EventService.FIELD_TYPES;
+      const optionTypes = window.NSTUANS_EventService.OPTION_FIELD_TYPES;
+
+      listEl.innerHTML = formQuestions.map((q, idx) => {
+        const typeOptions = fieldTypes.map(t =>
+          `<option value="${t.value}" ${q.type === t.value ? 'selected' : ''}>${escapeHtml(t.label)}</option>`
+        ).join('');
+
+        const needsOptions = optionTypes.includes(q.type);
+        const marker = q.type === 'radio' ? '○' : (q.type === 'checkbox' ? '☐' : `${idx + 1}.`);
+        const optionsHtml = needsOptions ? `
+          <div class="gforms-options-box">
+            <div style="font-size:0.75rem; font-weight:700; color:var(--color-text-muted); margin-bottom:0.45rem;">CHOICES / OPTIONS</div>
+            ${(q.options || []).map((opt, oIdx) => `
+              <div class="gforms-option-row">
+                <span class="gforms-option-marker">${q.type === 'radio' ? '○' : (q.type === 'checkbox' ? '☐' : (oIdx + 1) + '.')}</span>
+                <input type="text" class="form-control" style="padding:0.4rem 0.65rem;" value="${escapeHtml(opt)}"
+                  placeholder="Option ${oIdx + 1}"
+                  oninput="updateQuestionOption(${idx}, ${oIdx}, this.value)">
+                <button type="button" class="gforms-icon-btn danger" title="Remove option" onclick="removeQuestionOption(${idx}, ${oIdx})">&times;</button>
+              </div>
+            `).join('')}
+            <button type="button" class="btn btn-outline btn-sm" style="margin-top:0.25rem;" onclick="addQuestionOption(${idx})">+ Add Option</button>
+          </div>
+        ` : '';
+
+        return `
+          <div class="gforms-question-card" data-q-index="${idx}">
+            <div class="gforms-q-top">
+              <input type="text" class="form-control" value="${escapeHtml(q.label)}"
+                placeholder="Question ${idx + 1} (e.g. Full Name, Team Name...)"
+                style="font-weight:600;"
+                oninput="updateQuestionField(${idx}, 'label', this.value)">
+              <select class="form-control" onchange="changeQuestionType(${idx}, this.value)">
+                ${typeOptions}
+              </select>
+            </div>
+            <div class="gforms-q-meta">
+              <input type="text" class="form-control" style="font-size:0.84rem; padding:0.45rem 0.65rem;"
+                value="${escapeHtml(q.description || '')}"
+                placeholder="Helper description (optional)"
+                oninput="updateQuestionField(${idx}, 'description', this.value)">
+              <input type="text" class="form-control" style="font-size:0.84rem; padding:0.45rem 0.65rem;"
+                value="${escapeHtml(q.placeholder || '')}"
+                placeholder="Placeholder hint (optional)"
+                ${needsOptions ? 'disabled style="opacity:0.5;"' : ''}
+                oninput="updateQuestionField(${idx}, 'placeholder', this.value)">
+            </div>
+            ${optionsHtml}
+            <div class="gforms-q-footer">
+              <label class="gforms-required-switch">
+                <input type="checkbox" ${q.required ? 'checked' : ''} onchange="updateQuestionField(${idx}, 'required', this.checked)">
+                Required
+              </label>
+              <div class="gforms-q-actions">
+                <button type="button" class="gforms-icon-btn" title="Move Up" ${idx === 0 ? 'disabled' : ''} onclick="moveQuestion(${idx}, -1)">&uarr;</button>
+                <button type="button" class="gforms-icon-btn" title="Move Down" ${idx === formQuestions.length - 1 ? 'disabled' : ''} onclick="moveQuestion(${idx}, 1)">&darr;</button>
+                <button type="button" class="gforms-icon-btn" title="Duplicate" onclick="duplicateQuestion(${idx})">Copy</button>
+                <button type="button" class="gforms-icon-btn danger" title="Delete" onclick="deleteQuestion(${idx})">Delete</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateQuestionField(idx, field, value) {
+      if (!formQuestions[idx]) return;
+      formQuestions[idx][field] = value;
+    }
+
+    function changeQuestionType(idx, newType) {
+      if (!formQuestions[idx]) return;
+      formQuestions[idx].type = newType;
+      if (window.NSTUANS_EventService.OPTION_FIELD_TYPES.includes(newType)) {
+        if (!Array.isArray(formQuestions[idx].options) || formQuestions[idx].options.length === 0) {
+          formQuestions[idx].options = ['Option 1', 'Option 2'];
+        }
+      }
+      renderQuestionBuilder();
+    }
+
+    function addQuestionOption(qIdx) {
+      if (!formQuestions[qIdx]) return;
+      if (!Array.isArray(formQuestions[qIdx].options)) formQuestions[qIdx].options = [];
+      formQuestions[qIdx].options.push(`Option ${formQuestions[qIdx].options.length + 1}`);
+      renderQuestionBuilder();
+    }
+
+    function updateQuestionOption(qIdx, oIdx, value) {
+      if (!formQuestions[qIdx] || !Array.isArray(formQuestions[qIdx].options)) return;
+      formQuestions[qIdx].options[oIdx] = value;
+    }
+
+    function removeQuestionOption(qIdx, oIdx) {
+      if (!formQuestions[qIdx] || !Array.isArray(formQuestions[qIdx].options)) return;
+      formQuestions[qIdx].options.splice(oIdx, 1);
+      renderQuestionBuilder();
+    }
+
+    function moveQuestion(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= formQuestions.length) return;
+      const temp = formQuestions[idx];
+      formQuestions[idx] = formQuestions[target];
+      formQuestions[target] = temp;
+      renderQuestionBuilder();
+    }
+
+    function duplicateQuestion(idx) {
+      const src = formQuestions[idx];
+      if (!src) return;
+      const copy = {
+        ...src,
+        id: generateQuestionId(),
+        label: src.label ? src.label + ' (Copy)' : '',
+        options: Array.isArray(src.options) ? [...src.options] : []
+      };
+      formQuestions.splice(idx + 1, 0, copy);
+      renderQuestionBuilder();
+    }
+
+    function deleteQuestion(idx) {
+      formQuestions.splice(idx, 1);
+      renderQuestionBuilder();
+    }
+
+    function renderFormPreview() {
+      const previewEl = document.getElementById('gforms-preview-view');
+      const fTitle = document.getElementById('evt-form-title').value.trim() || (document.getElementById('evt-title').value.trim() + ' Registration');
+      const fDesc = document.getElementById('evt-form-desc').value.trim();
+      const submitLabel = document.getElementById('evt-form-submit-label').value.trim() || 'Submit Registration';
+
+      const fieldsHtml = formQuestions.map(q => {
+        const req = q.required ? '<span class="required">*</span>' : '';
+        const help = q.description ? `<span class="dynamic-field-help">${escapeHtml(q.description)}</span>` : '';
+        const ph = escapeHtml(q.placeholder || '');
+        let control = '';
+        if (q.type === 'textarea') {
+          control = `<textarea class="form-control" rows="3" placeholder="${ph}" disabled></textarea>`;
+        } else if (q.type === 'select') {
+          control = `<select class="form-control" disabled><option>Choose...</option>${(q.options || []).map(o => `<option>${escapeHtml(o)}</option>`).join('')}</select>`;
+        } else if (q.type === 'radio' || q.type === 'checkbox') {
+          control = `<div class="dynamic-choice-list">${(q.options || []).map(o => `<label class="dynamic-choice-item"><input type="${q.type}" disabled><span>${escapeHtml(o)}</span></label>`).join('')}</div>`;
+        } else {
+          control = `<input type="${escapeHtml(q.type)}" class="form-control" placeholder="${ph}" disabled>`;
+        }
+        return `<div class="form-group"><label class="form-label">${escapeHtml(q.label || 'Untitled Question')} ${req}</label>${help}${control}</div>`;
+      }).join('');
+
+      previewEl.innerHTML = `
+        <div class="gforms-preview-card">
+          <div class="badge badge-gold" style="margin-bottom:0.65rem;">Live Student Form Preview</div>
+          <h3 style="color:var(--color-primary); margin-bottom:0.35rem;">${escapeHtml(fTitle)}</h3>
+          ${fDesc ? `<p style="font-size:0.9rem; color:var(--color-text-muted); margin-bottom:1.5rem;">${escapeHtml(fDesc)}</p>` : '<div style="margin-bottom:1.25rem;"></div>'}
+          ${fieldsHtml || '<p style="color:var(--color-text-muted);">No questions yet. Switch back to Edit mode to add questions.</p>'}
+          <button type="button" class="btn btn-gold btn-block" disabled style="margin-top:0.5rem;">${escapeHtml(submitLabel)}</button>
+        </div>
+      `;
+    }
+
+    function applyFormTemplate(key) {
+      const tpl = window.NSTUANS_EventService.FORM_TEMPLATES[key];
+      if (!tpl) return;
+      document.getElementById('evt-cta-label').value = tpl.cta_label;
+      document.getElementById('evt-reg-enabled').checked = true;
+      syncCtaUrlVisibility();
+      document.getElementById('evt-form-title').value = tpl.form_title;
+      document.getElementById('evt-form-desc').value = tpl.form_description;
+      document.getElementById('evt-form-submit-label').value = tpl.form_submit_label;
+      document.getElementById('evt-form-success').value = tpl.form_success_message;
+      formQuestions = tpl.form_schema.map(q => ({
+        ...q,
+        id: generateQuestionId(),
+        options: Array.isArray(q.options) ? [...q.options] : []
+      }));
+      isPreviewMode = false;
+      document.getElementById('gforms-edit-view').style.display = 'block';
+      document.getElementById('gforms-preview-view').style.display = 'none';
+      document.getElementById('btn-toggle-form-preview').textContent = 'Preview Form';
+      renderQuestionBuilder();
+      NSTUANS_Toast.success(`Loaded "${tpl.cta_label}" form template! Feel free to customize.`);
     }
 
     function renderEventsTable(events) {
@@ -280,16 +692,40 @@
       tbody.innerHTML = events.map(evt => {
         const statusClass = evt.status === 'published' ? 'published' : evt.status === 'archived' ? 'rejected' : 'pending';
         const statusLabel = evt.status ? evt.status.charAt(0).toUpperCase() + evt.status.slice(1) : 'Draft';
+        const ctaLabel = evt.cta_label || 'Join Society';
+        const qCount = window.NSTUANS_EventService.normalizeFormSchema(evt.form_schema).length;
+        const regCount = responseCountsMap[evt.id] || 0;
+        const coverSrc = window.NSTUANS_EventService.getSafeImageUrl(evt.cover_image, '../');
+        const thumbHtml = coverSrc
+          ? `<img src="${escapeHtml(coverSrc)}" alt="" style="width:56px;height:40px;object-fit:cover;border-radius:6px;border:1px solid var(--color-border);flex-shrink:0;">`
+          : '';
+        const formBadge = evt.registration_enabled
+          ? `<span class="badge badge-gold" style="font-size:0.65rem;">Form: ${qCount}Q</span>`
+          : `<span class="badge badge-green" style="font-size:0.65rem;">Default Link</span>`;
+
         return `
           <tr data-event-id="${escapeHtml(evt.id)}">
-            <td><strong>${escapeHtml(evt.title)}</strong></td>
-            <td>${formatEventDate(evt.start_datetime)}</td>
-            <td>${escapeHtml(evt.location)}</td>
+            <td>
+              <div style="display:flex;align-items:center;gap:0.75rem;">
+                ${thumbHtml}
+                <div>
+                  <strong>${escapeHtml(evt.title)}</strong>
+                  <div style="font-size:0.76rem;color:var(--color-text-muted);">${escapeHtml(evt.location || '')} ${evt.category ? '&bull; ' + escapeHtml(evt.category) : ''}</div>
+                </div>
+              </div>
+            </td>
+            <td style="white-space:nowrap;">${formatEventDate(evt.start_datetime)}</td>
+            <td>
+              <div style="font-size:0.8125rem;font-weight:600;color:var(--color-primary);margin-bottom:0.2rem;">${escapeHtml(ctaLabel)}</div>
+              ${formBadge}
+            </td>
             <td><span class="status-pill ${statusClass}"><span class="status-dot"></span> ${statusLabel}</span></td>
             <td>
               <div class="table-actions">
-                <button class="btn-table-action" onclick="editEvent('${escapeJsAttr(evt.slug)}')">Edit</button>
-                <button class="btn-table-action delete" onclick="deleteEvent('${escapeJsAttr(evt.id)}', '${escapeJsAttr(evt.title)}')">Delete</button>
+                <button type="button" class="btn-table-action" onclick="editEvent('${escapeJsAttr(evt.slug)}', 'details')">Edit</button>
+                <button type="button" class="btn-table-action" onclick="editEvent('${escapeJsAttr(evt.slug)}', 'form')">Form</button>
+                <button type="button" class="btn-table-action" onclick="openResponses('${escapeJsAttr(evt.id)}')">Responses (${regCount})</button>
+                <button type="button" class="btn-table-action delete" onclick="deleteEvent('${escapeJsAttr(evt.id)}', '${escapeJsAttr(evt.title)}')">Delete</button>
               </div>
             </td>
           </tr>
@@ -299,56 +735,166 @@
 
     async function loadEvents() {
       const client = window.NSTUANS_Config?.getClient();
-      if (!client) return; // Keep baseline HTML fallback when unconfigured
+      if (!client) {
+        const local = window.NSTUANS_EventService.getLocalEvents();
+        loadedEvents = local.length > 0 ? local : window.NSTUANS_EventService.FALLBACK_EVENTS.slice();
+        const { data: regs } = await window.NSTUANS_EventService.getEventRegistrations();
+        responseCountsMap = {};
+        (regs || []).forEach(r => { responseCountsMap[r.event_id] = (responseCountsMap[r.event_id] || 0) + 1; });
+        renderEventsTable(loadedEvents);
+        return;
+      }
+
       try {
         const { data, error } = await client
           .from('events')
           .select('*')
           .order('start_datetime', { ascending: false });
+
         if (!error && Array.isArray(data)) {
           loadedEvents = data;
-          renderEventsTable(data);
+          // Check whether new columns exist
+          if (data.length > 0 && !('form_schema' in data[0]) && !('cta_label' in data[0])) {
+            document.getElementById('event-schema-warning').style.display = 'flex';
+          }
         }
+
+        // Load response counts safely
+        const regRes = await window.NSTUANS_EventService.getEventRegistrations();
+        responseCountsMap = {};
+        if (!regRes.error && Array.isArray(regRes.data)) {
+          regRes.data.forEach(r => {
+            responseCountsMap[r.event_id] = (responseCountsMap[r.event_id] || 0) + 1;
+          });
+        } else if (regRes.error && /event_registrations|does not exist|relation/i.test(regRes.error.message || '')) {
+          document.getElementById('event-schema-warning').style.display = 'flex';
+        }
+
+        renderEventsTable(loadedEvents);
       } catch (err) {
         console.warn('Could not load events from Supabase:', err);
       }
     }
 
-    document.addEventListener('DOMContentLoaded', async () => {
-      await window.NSTUANS_AdminApp.init();
-      await loadEvents();
+    function openCreateEvent() {
+      editingEventId = null;
+      pendingCoverFile = null;
+      isPreviewMode = false;
+      document.getElementById('event-form').reset();
+      document.getElementById('evt-cover-file').value = '';
+      document.getElementById('evt-cover').value = '';
+      document.getElementById('evt-cta-label').value = 'Join Society';
+      document.getElementById('evt-reg-enabled').checked = false;
+      document.getElementById('evt-cta-url').value = '';
+      document.getElementById('evt-form-title').value = '';
+      document.getElementById('evt-form-desc').value = '';
+      document.getElementById('evt-form-submit-label').value = 'Submit Registration';
+      document.getElementById('evt-form-success').value = 'Thank you! Your registration has been submitted successfully.';
+      formQuestions = [];
+      updateCoverPreview('');
+      syncCtaUrlVisibility();
+      renderQuestionBuilder();
+      document.getElementById('gforms-edit-view').style.display = 'block';
+      document.getElementById('gforms-preview-view').style.display = 'none';
+      document.getElementById('btn-toggle-form-preview').textContent = 'Preview Form';
+      document.getElementById('event-modal-title').textContent = 'Create New Event';
+      switchEditorTab('details');
+      NSTUANS_Modal.open('event-editor-modal');
+    }
 
-      document.getElementById('btn-create-event').addEventListener('click', () => {
-        editingEventId = null;
-        document.getElementById('event-form').reset();
-        document.getElementById('event-modal-title').textContent = 'Create New Event';
-        NSTUANS_Modal.open('event-editor-modal');
-      });
+    function editEvent(slug, initialTab) {
+      const evt = loadedEvents.find(e => e.slug === slug);
+      pendingCoverFile = null;
+      isPreviewMode = false;
+      document.getElementById('evt-cover-file').value = '';
+      document.getElementById('gforms-edit-view').style.display = 'block';
+      document.getElementById('gforms-preview-view').style.display = 'none';
+      document.getElementById('btn-toggle-form-preview').textContent = 'Preview Form';
 
-      // Auto-generate slug from title (only when creating a new event)
-      document.getElementById('evt-title').addEventListener('input', function() {
-        if (editingEventId) return;
-        const slugInput = document.getElementById('evt-slug');
-        slugInput.value = this.value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-      });
+      if (evt) {
+        editingEventId = evt.id;
+        document.getElementById('evt-title').value = evt.title || '';
+        document.getElementById('evt-slug').value = evt.slug || '';
+        document.getElementById('evt-location').value = evt.location || '';
+        document.getElementById('evt-category').value = evt.category || '';
+        document.getElementById('evt-status').value = evt.status || 'draft';
+        document.getElementById('evt-cover').value = evt.cover_image || '';
+        updateCoverPreview(evt.cover_image || '');
+        document.getElementById('evt-cta-label').value = evt.cta_label || 'Join Society';
+        document.getElementById('evt-reg-enabled').checked = Boolean(evt.registration_enabled);
+        document.getElementById('evt-cta-url').value = evt.cta_url || '';
+        document.getElementById('evt-short-desc').value = evt.short_description || '';
+        document.getElementById('evt-desc').value = evt.description || '';
+        document.getElementById('evt-form-title').value = evt.form_title || '';
+        document.getElementById('evt-form-desc').value = evt.form_description || '';
+        document.getElementById('evt-form-submit-label').value = evt.form_submit_label || 'Submit Registration';
+        document.getElementById('evt-form-success').value = evt.form_success_message || 'Thank you! Your registration has been submitted successfully.';
+        formQuestions = window.NSTUANS_EventService.normalizeFormSchema(evt.form_schema);
 
-      // Save Event Handler (Insert or Update)
-      document.getElementById('btn-save-event').addEventListener('click', async () => {
-        const title = document.getElementById('evt-title').value.trim();
-        const slug = document.getElementById('evt-slug').value.trim();
-        const location = document.getElementById('evt-location').value.trim();
-        const startDatetime = document.getElementById('evt-date').value;
-        const status = document.getElementById('evt-status').value;
-        const coverImage = document.getElementById('evt-cover').value.trim();
-        const shortDesc = document.getElementById('evt-short-desc').value.trim();
-        const desc = document.getElementById('evt-desc').value.trim();
+        if (evt.start_datetime) {
+          const d = new Date(evt.start_datetime);
+          if (!isNaN(d.getTime())) {
+            const localIso = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+            document.getElementById('evt-date').value = localIso;
+          }
+        }
+        document.getElementById('event-modal-title').textContent = 'Edit Event: ' + (evt.title || slug);
+      } else {
+        openCreateEvent();
+        return;
+      }
 
-        if (!title || !slug || !location || !shortDesc) {
-          NSTUANS_Toast.error('Please fill in all required event fields.');
-          return;
+      syncCtaUrlVisibility();
+      renderQuestionBuilder();
+      switchEditorTab(initialTab || 'details');
+      NSTUANS_Modal.open('event-editor-modal');
+    }
+
+    async function saveEvent() {
+      if (isSaving) return;
+      const title = document.getElementById('evt-title').value.trim();
+      const slug = document.getElementById('evt-slug').value.trim();
+      const location = document.getElementById('evt-location').value.trim();
+      const category = document.getElementById('evt-category').value.trim();
+      const startDatetime = document.getElementById('evt-date').value;
+      const status = document.getElementById('evt-status').value;
+      let coverImage = document.getElementById('evt-cover').value.trim();
+      const ctaLabel = document.getElementById('evt-cta-label').value.trim() || 'Join Society';
+      const regEnabled = document.getElementById('evt-reg-enabled').checked;
+      const ctaUrl = document.getElementById('evt-cta-url').value.trim();
+      const shortDesc = document.getElementById('evt-short-desc').value.trim();
+      const desc = document.getElementById('evt-desc').value.trim();
+      const formTitle = document.getElementById('evt-form-title').value.trim();
+      const formDesc = document.getElementById('evt-form-desc').value.trim();
+      const formSubmitLabel = document.getElementById('evt-form-submit-label').value.trim() || 'Submit Registration';
+      const formSuccess = document.getElementById('evt-form-success').value.trim() || 'Thank you! Your registration has been submitted successfully.';
+
+      if (!title || !slug || !location || !shortDesc) {
+        switchEditorTab('details');
+        NSTUANS_Toast.error('Please fill in all required event fields.');
+        return;
+      }
+
+      const cleanedSchema = window.NSTUANS_EventService.normalizeFormSchema(formQuestions);
+      if (regEnabled && cleanedSchema.length === 0) {
+        switchEditorTab('form');
+        NSTUANS_Toast.error('Add at least one question to your registration form (or turn off Custom Registration Form).');
+        return;
+      }
+
+      const saveBtn = document.getElementById('btn-save-event');
+      isSaving = true;
+      saveBtn.disabled = true;
+      saveBtn.textContent = pendingCoverFile ? 'Uploading image...' : 'Saving...';
+
+      try {
+        if (pendingCoverFile) {
+          coverImage = await window.NSTUANS_EventService.uploadEventCover(pendingCoverFile);
+          document.getElementById('evt-cover').value = coverImage;
+          pendingCoverFile = null;
         }
 
-        const payload = {
+        const corePayload = {
           title,
           slug,
           location,
@@ -360,68 +906,80 @@
           published_at: status === 'published' ? new Date().toISOString() : null
         };
 
+        const fullPayload = {
+          ...corePayload,
+          category: category || null,
+          cta_label: ctaLabel,
+          cta_url: regEnabled ? null : (ctaUrl || null),
+          registration_enabled: regEnabled,
+          form_title: formTitle || `${title} Registration`,
+          form_description: formDesc || null,
+          form_schema: cleanedSchema,
+          form_submit_label: formSubmitLabel,
+          form_success_message: formSuccess
+        };
+
         const client = window.NSTUANS_Config?.getClient();
-        if (client) {
-          try {
-            if (editingEventId) {
-              const { error } = await client.from('events').update(payload).eq('id', editingEventId);
-              if (error) throw error;
+        if (client && !String(editingEventId || '').startsWith('fallback-')) {
+          let result;
+          if (editingEventId) {
+            result = await client.from('events').update(fullPayload).eq('id', editingEventId);
+          } else {
+            const user = window.NSTUANS_Auth?.getUser();
+            if (user?.id) fullPayload.created_by = user.id;
+            result = await client.from('events').insert([fullPayload]);
+          }
+
+          if (result.error) {
+            if (isMissingColumnError(result.error)) {
+              document.getElementById('event-schema-warning').style.display = 'flex';
+              const fallbackRes = editingEventId
+                ? await client.from('events').update(corePayload).eq('id', editingEventId)
+                : await client.from('events').insert([corePayload]);
+              if (fallbackRes.error) throw fallbackRes.error;
+              NSTUANS_Toast.warning('Event core details saved. Run the latest SQL migration to save button & form builder fields.');
             } else {
-              const user = window.NSTUANS_Auth?.getUser();
-              if (user && user.id) payload.created_by = user.id;
-              const { error } = await client.from('events').insert([payload]);
-              if (error) throw error;
+              throw result.error;
             }
-            await loadEvents();
-          } catch (err) {
-            console.error('Supabase event save failed:', err);
-            NSTUANS_Toast.error('Failed to save event: ' + (err.message || 'Database error'));
-            return;
+          } else {
+            NSTUANS_Toast.success(`Event "${title}" saved successfully!`);
           }
+          await loadEvents();
+        } else {
+          const localList = loadedEvents.slice();
+          if (editingEventId) {
+            const idx = localList.findIndex(e => e.id === editingEventId);
+            if (idx >= 0) localList[idx] = { ...localList[idx], ...fullPayload };
+          } else {
+            localList.unshift({ ...fullPayload, id: 'local-evt-' + Date.now() });
+          }
+          window.NSTUANS_EventService.setLocalEvents(localList);
+          await loadEvents();
+          NSTUANS_Toast.success(`Event "${title}" saved (local preview mode)!`);
         }
 
         editingEventId = null;
-        NSTUANS_Modal.close();
-        NSTUANS_Toast.success(`Event "${title}" saved successfully!`);
-      });
-    });
-
-    function editEvent(slug) {
-      const evt = loadedEvents.find(e => e.slug === slug);
-      if (evt) {
-        editingEventId = evt.id;
-        document.getElementById('evt-title').value = evt.title || '';
-        document.getElementById('evt-slug').value = evt.slug || '';
-        document.getElementById('evt-location').value = evt.location || '';
-        document.getElementById('evt-status').value = evt.status || 'draft';
-        document.getElementById('evt-cover').value = evt.cover_image || '';
-        document.getElementById('evt-short-desc').value = evt.short_description || '';
-        document.getElementById('evt-desc').value = evt.description || '';
-        if (evt.start_datetime) {
-          const d = new Date(evt.start_datetime);
-          if (!isNaN(d.getTime())) {
-            const localIso = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
-            document.getElementById('evt-date').value = localIso;
-          }
-        }
-      } else {
-        editingEventId = null;
-        document.getElementById('evt-slug').value = slug;
+        NSTUANS_Modal.close('event-editor-modal');
+      } catch (err) {
+        console.error('Event save failed:', err);
+        NSTUANS_Toast.error('Failed to save event: ' + (err.message || 'Database error'));
+      } finally {
+        isSaving = false;
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'Save Event';
       }
-      document.getElementById('event-modal-title').textContent = 'Edit Event: ' + slug;
-      NSTUANS_Modal.open('event-editor-modal');
     }
 
     function deleteEvent(id, title) {
       NSTUANS_Modal.confirm({
         title: 'Delete Event Confirmation',
-        message: `Are you sure you want to permanently delete "${title}"? This action cannot be undone.`,
+        message: `Are you sure you want to permanently delete "${title}" and its form responses? This action cannot be undone.`,
         confirmText: 'Delete Event',
         cancelText: 'Cancel',
         isDestructive: true,
         onConfirm: async () => {
           const client = window.NSTUANS_Config?.getClient();
-          if (client) {
+          if (client && !String(id).startsWith('fallback-') && !String(id).startsWith('local-')) {
             try {
               const { error } = await client.from('events').delete().eq('id', id);
               if (error) throw error;
@@ -429,17 +987,306 @@
               NSTUANS_Toast.success(`Event "${title}" deleted.`);
               return;
             } catch (err) {
-              console.error('Supabase event delete failed:', err);
               NSTUANS_Toast.error('Failed to delete event: ' + (err.message || 'Database error'));
               return;
             }
           }
-          const row = document.querySelector(`[data-event-id="${id}"]`);
-          if (row) row.remove();
+          const remaining = loadedEvents.filter(e => e.id !== id);
+          window.NSTUANS_EventService.setLocalEvents(remaining);
+          await loadEvents();
           NSTUANS_Toast.success(`Event "${title}" deleted.`);
         }
       });
     }
+
+    // ---------- Responses Viewer ----------
+    async function openResponses(eventId) {
+      const evt = loadedEvents.find(e => e.id === eventId);
+      if (!evt) return;
+      activeResponsesEvent = evt;
+      activeRespFilter = 'all';
+      document.getElementById('responses-modal-title').textContent = `Responses: ${evt.title}`;
+      document.getElementById('responses-modal-subtitle').textContent = evt.cta_label ? `Action Button: ${evt.cta_label}` : '';
+      document.getElementById('resp-search').value = '';
+      document.querySelectorAll('.resp-filter-btn').forEach(b => {
+        b.className = b.dataset.respFilter === 'all' ? 'btn btn-primary btn-sm resp-filter-btn' : 'btn btn-outline btn-sm resp-filter-btn';
+      });
+      document.getElementById('responses-list-wrap').innerHTML = '<p style="text-align:center; padding:2rem; color:var(--color-text-muted);">Loading responses...</p>';
+      NSTUANS_Modal.open('responses-modal');
+
+      const { data, error } = await window.NSTUANS_EventService.getEventRegistrations(eventId);
+      if (error) {
+        document.getElementById('responses-list-wrap').innerHTML = `<div class="alert alert-warning">Could not load responses: ${escapeHtml(error.message)}. Make sure you ran the latest Supabase migration.</div>`;
+        activeResponsesList = [];
+        return;
+      }
+      activeResponsesList = data || [];
+      responseCountsMap[eventId] = activeResponsesList.length;
+      renderEventsTable(loadedEvents);
+      renderResponsesList();
+    }
+
+    function renderResponsesList() {
+      const wrap = document.getElementById('responses-list-wrap');
+      const q = (document.getElementById('resp-search').value || '').toLowerCase().trim();
+      const filtered = activeResponsesList.filter(r => {
+        const matchStatus = activeRespFilter === 'all' || r.status === activeRespFilter;
+        const blob = JSON.stringify(r.responses || {}) + ' ' + (r.applicant_name || '') + ' ' + (r.applicant_email || '');
+        const matchSearch = !q || blob.toLowerCase().includes(q);
+        return matchStatus && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        wrap.innerHTML = '<p style="text-align:center; padding:2rem; color:var(--color-text-muted);">No registration responses found.</p>';
+        return;
+      }
+
+      wrap.innerHTML = `
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Applicant / Summary</th>
+                <th>Email</th>
+                <th>Submitted</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filtered.map(r => {
+                const statusCls = r.status === 'approved' ? 'approved' : r.status === 'rejected' ? 'rejected' : 'pending';
+                const statusLbl = r.status ? r.status.charAt(0).toUpperCase() + r.status.slice(1) : 'Pending';
+                const firstVal = r.applicant_name || Object.values(r.responses || {})[0] || 'Submission';
+                const submitted = r.created_at ? new Date(r.created_at).toLocaleDateString(undefined, { month: 'short', day: '2-digit', year: 'numeric' }) : '-';
+                return `
+                  <tr>
+                    <td><strong>${escapeHtml(Array.isArray(firstVal) ? firstVal.join(', ') : firstVal)}</strong></td>
+                    <td>${escapeHtml(r.applicant_email || '—')}</td>
+                    <td>${submitted}</td>
+                    <td><span class="status-pill ${statusCls}"><span class="status-dot"></span> ${statusLbl}</span></td>
+                    <td>
+                      <div class="table-actions">
+                        <button type="button" class="btn-table-action" onclick="openResponseDetail('${escapeJsAttr(r.id)}')">View</button>
+                        <button type="button" class="btn-table-action delete" onclick="deleteResponse('${escapeJsAttr(r.id)}')">Delete</button>
+                      </div>
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function openResponseDetail(regId) {
+      const reg = activeResponsesList.find(r => r.id === regId);
+      if (!reg) return;
+      selectedResponseId = regId;
+      document.getElementById('rd-name').textContent = reg.applicant_name || 'Event Registrant';
+      const statusPill = document.getElementById('rd-status-pill');
+      const cls = reg.status === 'approved' ? 'approved' : reg.status === 'rejected' ? 'rejected' : 'pending';
+      statusPill.className = `status-pill ${cls}`;
+      statusPill.innerHTML = `<span class="status-dot"></span> ${escapeHtml((reg.status || 'pending').toUpperCase())}`;
+      document.getElementById('rd-admin-notes').value = reg.admin_notes || '';
+
+      const entries = Object.entries(reg.responses || {});
+      document.getElementById('rd-fields-container').innerHTML = entries.map(([label, val]) => `
+        <div class="response-field-row">
+          <div class="response-field-label">${escapeHtml(label)}</div>
+          <div class="response-field-value">${escapeHtml(Array.isArray(val) ? val.join(', ') : (val || '—'))}</div>
+        </div>
+      `).join('') || '<div class="response-field-value">No fields recorded.</div>';
+
+      NSTUANS_Modal.open('response-detail-modal');
+    }
+
+    async function updateResponseStatus(status) {
+      if (!selectedResponseId) return;
+      const notes = document.getElementById('rd-admin-notes').value.trim();
+      try {
+        await window.NSTUANS_EventService.updateEventRegistrationStatus(selectedResponseId, status, notes);
+        const item = activeResponsesList.find(r => r.id === selectedResponseId);
+        if (item) {
+          item.status = status;
+          item.admin_notes = notes;
+        }
+        renderResponsesList();
+        NSTUANS_Toast.success(`Submission marked as ${status}.`);
+        NSTUANS_Modal.close('response-detail-modal');
+        NSTUANS_Modal.open('responses-modal');
+      } catch (err) {
+        NSTUANS_Toast.error('Failed to update status: ' + (err.message || 'Error'));
+      }
+    }
+
+    function deleteResponse(regId) {
+      NSTUANS_Modal.confirm({
+        title: 'Delete Response',
+        message: 'Remove this registration response permanently?',
+        confirmText: 'Delete',
+        isDestructive: true,
+        onConfirm: async () => {
+          try {
+            await window.NSTUANS_EventService.deleteEventRegistration(regId);
+            activeResponsesList = activeResponsesList.filter(r => r.id !== regId);
+            if (activeResponsesEvent) {
+              responseCountsMap[activeResponsesEvent.id] = activeResponsesList.length;
+              renderEventsTable(loadedEvents);
+            }
+            NSTUANS_Modal.open('responses-modal');
+            renderResponsesList();
+            NSTUANS_Toast.success('Response deleted.');
+          } catch (err) {
+            NSTUANS_Toast.error('Delete failed: ' + (err.message || 'Error'));
+          }
+        }
+      });
+    }
+
+    function exportResponsesCsv() {
+      if (!activeResponsesList.length) {
+        NSTUANS_Toast.info('No responses to export.');
+        return;
+      }
+      const keySet = new Set();
+      activeResponsesList.forEach(r => Object.keys(r.responses || {}).forEach(k => keySet.add(k)));
+      const keys = Array.from(keySet);
+      const headers = ['Submitted At', 'Status', ...keys, 'Admin Notes'];
+      const esc = v => `"${String(Array.isArray(v) ? v.join('; ') : (v ?? '')).replace(/"/g, '""')}"`;
+      const rows = activeResponsesList.map(r => [
+        esc(r.created_at || ''),
+        esc(r.status || 'pending'),
+        ...keys.map(k => esc(r.responses?.[k])),
+        esc(r.admin_notes || '')
+      ].join(','));
+      const csv = [headers.map(esc).join(','), ...rows].join('\r\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${(activeResponsesEvent?.slug || 'event')}-responses.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await window.NSTUANS_AdminApp.init();
+      await loadEvents();
+
+      document.getElementById('btn-create-event').addEventListener('click', openCreateEvent);
+      document.getElementById('btn-save-event').addEventListener('click', saveEvent);
+
+      // Tabs
+      document.querySelectorAll('.editor-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchEditorTab(btn.dataset.editorTab));
+      });
+
+      // Auto-generate slug while creating new event
+      document.getElementById('evt-title').addEventListener('input', function () {
+        if (editingEventId) return;
+        document.getElementById('evt-slug').value = this.value
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/(^-|-$)/g, '');
+      });
+
+      // Cover image file picker (matches Leaders upload)
+      document.getElementById('evt-cover-file').addEventListener('change', function () {
+        const file = this.files?.[0];
+        if (!file) return;
+        if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+          NSTUANS_Toast.error('Please select a JPG, PNG, or WebP image.');
+          this.value = '';
+          return;
+        }
+        if (file.size > 10 * 1024 * 1024) {
+          NSTUANS_Toast.error('Cover image must be 10 MB or smaller.');
+          this.value = '';
+          return;
+        }
+        pendingCoverFile = file;
+        const reader = new FileReader();
+        reader.onload = () => updateCoverPreview(String(reader.result || ''));
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('btn-remove-cover').addEventListener('click', () => {
+        pendingCoverFile = null;
+        document.getElementById('evt-cover-file').value = '';
+        document.getElementById('evt-cover').value = '';
+        updateCoverPreview('');
+      });
+
+      document.getElementById('evt-cover').addEventListener('input', function () {
+        if (!pendingCoverFile) updateCoverPreview(this.value.trim());
+      });
+
+      // CTA preset chips
+      document.querySelectorAll('[data-cta-preset]').forEach(chip => {
+        chip.addEventListener('click', () => {
+          document.getElementById('evt-cta-label').value = chip.dataset.ctaPreset;
+        });
+      });
+
+      document.getElementById('evt-reg-enabled').addEventListener('change', syncCtaUrlVisibility);
+
+      // Form Builder controls
+      document.querySelectorAll('[data-load-template]').forEach(btn => {
+        btn.addEventListener('click', () => applyFormTemplate(btn.dataset.loadTemplate));
+      });
+
+      document.getElementById('btn-clear-form-questions').addEventListener('click', () => {
+        formQuestions = [];
+        renderQuestionBuilder();
+      });
+
+      document.getElementById('btn-add-question').addEventListener('click', () => {
+        formQuestions.push({
+          id: generateQuestionId(),
+          type: 'text',
+          label: '',
+          description: '',
+          placeholder: '',
+          required: false,
+          options: []
+        });
+        renderQuestionBuilder();
+      });
+
+      document.getElementById('btn-toggle-form-preview').addEventListener('click', function () {
+        isPreviewMode = !isPreviewMode;
+        if (isPreviewMode) {
+          document.getElementById('gforms-edit-view').style.display = 'none';
+          document.getElementById('gforms-preview-view').style.display = 'block';
+          this.textContent = 'Back to Edit';
+          renderFormPreview();
+        } else {
+          document.getElementById('gforms-edit-view').style.display = 'block';
+          document.getElementById('gforms-preview-view').style.display = 'none';
+          this.textContent = 'Preview Form';
+          renderQuestionBuilder();
+        }
+      });
+
+      // Responses modal filters
+      document.querySelectorAll('.resp-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeRespFilter = btn.dataset.respFilter;
+          document.querySelectorAll('.resp-filter-btn').forEach(b => {
+            b.className = b === btn ? 'btn btn-primary btn-sm resp-filter-btn' : 'btn btn-outline btn-sm resp-filter-btn';
+          });
+          renderResponsesList();
+        });
+      });
+      document.getElementById('resp-search').addEventListener('input', renderResponsesList);
+      document.getElementById('btn-export-csv').addEventListener('click', exportResponsesCsv);
+      document.getElementById('rd-btn-approve').addEventListener('click', () => updateResponseStatus('approved'));
+      document.getElementById('rd-btn-reject').addEventListener('click', () => updateResponseStatus('rejected'));
+    });
   </script>
 </body>
 </html>

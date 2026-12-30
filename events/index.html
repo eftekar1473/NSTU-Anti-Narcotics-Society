@@ -322,23 +322,26 @@
           card.setAttribute('data-title', (evt.title || '').toLowerCase());
 
           const formattedDate = evt.start_datetime ? new Date(evt.start_datetime).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'Upcoming';
+          const safeCover = window.NSTUANS_EventService.getSafeImageUrl(evt.cover_image, '../') || '../assets/images/Event Opening Ceremony.jpeg';
+          const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+          const badgeLabel = evt.category || 'Upcoming';
 
           card.innerHTML = `
             <div class="event-card-media">
-              <img loading="lazy" src="${evt.cover_image || '../assets/images/Event Opening Ceremony.jpeg'}" alt="${evt.title}">
-              <span class="event-card-date-badge">${formattedDate}</span>
+              <img loading="lazy" src="${esc(safeCover)}" alt="${esc(evt.title)}">
+              <span class="event-card-date-badge">${esc(formattedDate)}</span>
             </div>
             <div class="card-body">
-              <div class="flex justify-between items-center" style="margin-bottom: 0.5rem;">
-                <span class="badge badge-green">Upcoming</span>
-                <span style="font-size: 0.75rem; color: var(--color-text-muted);">${evt.location || 'Campus'}</span>
+              <div class="flex justify-between items-center" style="margin-bottom: 0.5rem; gap: 0.5rem;">
+                <span class="badge badge-green">${esc(badgeLabel)}</span>
+                <span style="font-size: 0.75rem; color: var(--color-text-muted);">${esc(evt.location || 'Campus')}</span>
               </div>
-              <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem;">${evt.title}</h3>
-              <p style="font-size: 0.875rem; color: var(--color-text-muted);">${evt.short_description || ''}</p>
+              <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem;">${esc(evt.title)}</h3>
+              <p style="font-size: 0.875rem; color: var(--color-text-muted);">${esc(evt.short_description || '')}</p>
             </div>
             <div class="card-footer flex justify-between items-center">
-              <span style="font-size: 0.8125rem; color: var(--color-text-muted);">${evt.location || ''}</span>
-              <a href="../events/details.html?slug=${evt.slug}" class="btn btn-outline btn-sm">View Details</a>
+              <span style="font-size: 0.8125rem; color: var(--color-text-muted);">${esc(evt.cta_label || 'View Details')}</span>
+              <a href="../events/details.html?slug=${encodeURIComponent(evt.slug)}" class="btn btn-outline btn-sm">View Details</a>
             </div>
           `;
           container.appendChild(card);
