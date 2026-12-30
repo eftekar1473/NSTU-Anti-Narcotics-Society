@@ -363,50 +363,18 @@
     </section>
 
     <!-- 7. LEADERSHIP PREVIEW -->
-    <section class="section section-subtle">
+    <section class="section section-subtle" id="leadership-preview">
       <div class="container">
-        <div class="flex justify-between items-center" style="margin-bottom: 2rem;">
+        <div class="flex justify-between items-center" style="margin-bottom: 2.5rem; flex-wrap: wrap; gap: 1rem;">
           <div>
-            <span class="section-eyebrow">Our Mentors & Leaders</span>
-            <h2 class="section-title">Leadership & Advisory Board</h2>
+            <span class="section-eyebrow">Our Mentors &amp; Leaders</span>
+            <h2 class="section-title">Leadership &amp; Advisory Board</h2>
           </div>
           <a href="./leaders/index.html" class="btn btn-outline btn-sm">View All Leaders &rarr;</a>
         </div>
 
-        <div class="grid grid-cols-3 gap-6">
-          <article class="card leader-card">
-            <img loading="lazy" src="./assets/images/Speaker.jpeg" alt="Advisory Member" class="leader-avatar">
-            <div class="card-body" style="padding-top: 0;">
-              <h3 class="leader-name">Advisory Board Member</h3>
-              <div class="leader-role">Chief Patron / Advisor</div>
-              <p class="leader-department">Noakhali Science and Technology University</p>
-              <div class="badge badge-green" style="margin-top: 0.75rem;">Advisory Committee</div>
-            </div>
-          </article>
-
-          <article class="card leader-card">
-            <div class="leader-avatar flex items-center justify-center" style="background: var(--color-bg-subtle); color: var(--color-text-muted); font-size: 2rem; font-weight: bold;">
-              EC
-            </div>
-            <div class="card-body" style="padding-top: 0;">
-              <h3 class="leader-name">Executive Committee</h3>
-              <div class="leader-role">President</div>
-              <p class="leader-department">Awaiting Official Verification</p>
-              <div class="badge badge-warning" style="margin-top: 0.75rem;">Verified via Admin</div>
-            </div>
-          </article>
-
-          <article class="card leader-card">
-            <div class="leader-avatar flex items-center justify-center" style="background: var(--color-bg-subtle); color: var(--color-text-muted); font-size: 2rem; font-weight: bold;">
-              GS
-            </div>
-            <div class="card-body" style="padding-top: 0;">
-              <h3 class="leader-name">Executive Committee</h3>
-              <div class="leader-role">General Secretary</div>
-              <p class="leader-department">Awaiting Official Verification</p>
-              <div class="badge badge-warning" style="margin-top: 0.75rem;">Verified via Admin</div>
-            </div>
-          </article>
+        <div id="home-leaders-container" class="home-leaders-wrap">
+          <p class="home-leaders-loading">Loading leadership directory...</p>
         </div>
       </div>
     </section>
@@ -529,7 +497,10 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <span class="footer-brand-title">NSTUANS</span>
+          <div class="footer-brand-header">
+            <img src="./assets/images/club logo.jpg" alt="NSTUANS Logo" class="footer-brand-logo">
+            <span class="footer-brand-title">NSTUANS</span>
+          </div>
           <p class="footer-motto">"Say No to Drugs, Say Yes to Life."</p>
           <p style="font-size: 0.875rem;">Noakhali Science and Technology University Anti-Narcotics Society is dedicated to building a conscious, drug-free, and healthy campus community.</p>
         </div>
@@ -558,13 +529,11 @@
         <div>
           <h4 class="footer-title">Contact & Campus</h4>
           <p style="font-size: 0.875rem; margin-bottom: 0.5rem;">Noakhali Science and Technology University<br>Sonapur, Noakhali-3814, Bangladesh</p>
-          <p style="font-size: 0.875rem; color: var(--color-accent);">Email & Phone details pending official verification.</p>
         </div>
       </div>
 
       <div class="footer-bottom">
         <div>&copy; <span id="current-year">2026</span> Noakhali Science and Technology University Anti-Narcotics Society (NSTUANS). All rights reserved.</div>
-        <div>Developed in accordance with NSTUANS SRS & AI Development Instructions.</div>
       </div>
     </div>
   </footer>
@@ -576,10 +545,169 @@
   <script src="./js/services/contentService.js"></script>
   <script src="./js/services/eventService.js"></script>
   <script src="./js/services/galleryService.js"></script>
+  <script src="./js/services/leaderService.js"></script>
   <script src="./js/components/navbar.js"></script>
   <script src="./js/components/footer.js"></script>
   <script src="./js/components/modal.js"></script>
   <script src="./js/components/toast.js"></script>
   <script src="./js/public/main.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const PERSON_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zm0 2c-3.866 0-7 2.239-7 5v1h14v-1c0-2.761-3.134-5-7-5z"/></svg>';
+
+      function createLeaderItem(member, index) {
+        const item = document.createElement('article');
+        item.className = 'leader-profile-item';
+        item.style.animationDelay = `${Math.min(index * 60, 480)}ms`;
+
+        const frame = document.createElement('div');
+        frame.className = 'leader-avatar-frame';
+
+        const circle = document.createElement('div');
+        circle.className = 'leader-circle';
+
+        const inner = document.createElement('div');
+        inner.className = 'leader-circle-inner';
+
+        const safeUrl = window.NSTUANS_LeaderService?.getSafeImageUrl(member.profile_image, './') || '';
+        const nameText = String(member.full_name || 'Name Pending').trim();
+        const titleText = String(member.display_title || member.designation || member.title || '').trim();
+        const deptText = String(member.department || '').trim();
+
+        const makePlaceholder = () => {
+          const ph = document.createElement('div');
+          ph.className = 'leader-circle-placeholder';
+          ph.innerHTML = PERSON_SVG;
+          return ph;
+        };
+
+        if (safeUrl) {
+          const img = document.createElement('img');
+          img.src = safeUrl;
+          img.alt = nameText;
+          img.loading = 'lazy';
+          img.addEventListener('error', () => {
+            inner.innerHTML = '';
+            inner.appendChild(makePlaceholder());
+          });
+          inner.appendChild(img);
+        } else {
+          inner.appendChild(makePlaceholder());
+        }
+
+        circle.appendChild(inner);
+        frame.appendChild(circle);
+
+        const nameEl = document.createElement('h3');
+        nameEl.className = 'leader-profile-name';
+        nameEl.textContent = nameText;
+
+        const titleEl = document.createElement('p');
+        titleEl.className = 'leader-profile-title';
+        titleEl.textContent = titleText || 'Title Pending';
+
+        item.appendChild(frame);
+        item.appendChild(nameEl);
+        item.appendChild(titleEl);
+
+        if (deptText) {
+          const deptEl = document.createElement('p');
+          deptEl.className = 'leader-profile-dept';
+          deptEl.textContent = deptText;
+          item.appendChild(deptEl);
+        }
+        return item;
+      }
+
+      function createPlaceholderSlots(count, labelPrefix) {
+        return Array.from({ length: count }, (_, idx) => ({
+          full_name: `${labelPrefix} ${idx + 1}`,
+          display_title: 'To be updated by Admin',
+          department: 'Department Pending',
+          profile_image: ''
+        }));
+      }
+
+      function renderRow(members, rowClass, startIndex) {
+        const row = document.createElement('div');
+        row.className = rowClass === 'leader-row-flex' ? 'leader-row-flex' : `leader-row ${rowClass}`;
+        members.forEach((m, idx) => row.appendChild(createLeaderItem(m, (startIndex || 0) + idx)));
+        return row;
+      }
+
+      async function loadHomeLeaders() {
+        const container = document.getElementById('home-leaders-container');
+        if (!container || !window.NSTUANS_LeaderService) return;
+
+        const { data } = await window.NSTUANS_LeaderService.getLeadersBySection();
+        const advisory = data?.advisory || [];
+        const founder = data?.founder || [];
+        const convener = data?.convener || [];
+        const executive = data?.executive || [];
+
+        const sectionLabels = window.NSTUANS_LeaderService.SECTION_LABELS || {
+          advisory: 'Advisory Board',
+          founder: 'Founder',
+          convener: 'Convener',
+          executive: 'Executive Committee'
+        };
+
+        // Compact preview: up to 4 verified leaders (prioritizing Advisory + Founder, then filling from others)
+        const tag = (list, key) => list.map(m => ({ ...m, _sectionLabel: sectionLabels[key] || key }));
+        const taggedAdv = tag(advisory, 'advisory');
+        const taggedFounder = tag(founder, 'founder');
+        const taggedConv = tag(convener, 'convener');
+        const taggedExec = tag(executive, 'executive');
+
+        let preview = [
+          ...taggedAdv.slice(0, 2),
+          ...taggedFounder.slice(0, 2)
+        ];
+
+        if (preview.length < 4) {
+          const used = new Set(preview);
+          const pool = [...taggedAdv, ...taggedFounder, ...taggedExec, ...taggedConv];
+          for (const m of pool) {
+            if (preview.length >= 4) break;
+            if (!used.has(m)) {
+              preview.push(m);
+              used.add(m);
+            }
+          }
+        }
+
+        if (preview.length === 0) {
+          preview = [
+            ...createPlaceholderSlots(2, 'Advisor').map(m => ({ ...m, _sectionLabel: 'Advisory Board' })),
+            ...createPlaceholderSlots(2, 'Founder').map(m => ({ ...m, _sectionLabel: 'Founder' }))
+          ];
+        }
+
+        container.innerHTML = '';
+        const row = renderRow(
+          preview,
+          preview.length >= 4 ? 'leader-row-4' : 'leader-row-flex',
+          0
+        );
+
+        // Add subtle section badge below each compact card
+        preview.forEach((member, idx) => {
+          const card = row.children[idx];
+          if (card && member._sectionLabel) {
+            const badge = document.createElement('span');
+            badge.className = 'badge badge-gold leader-section-tag';
+            badge.textContent = member._sectionLabel;
+            card.appendChild(badge);
+          }
+        });
+
+        container.appendChild(row);
+      }
+
+      document.addEventListener('DOMContentLoaded', loadHomeLeaders);
+    })();
+  </script>
 </body>
 </html>

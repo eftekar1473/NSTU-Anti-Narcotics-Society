@@ -195,6 +195,11 @@
   .leaders-join-banner {
     padding: 2.25rem 1.35rem;
   }
+
+  .home-leaders-wrap .leader-circle {
+    width: 98px;
+    height: 98px;
+  }
 }
 
 /* ==========================================================================

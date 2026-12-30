@@ -132,7 +132,7 @@
               <h3 style="font-size: 1.35rem; margin-bottom: 0.5rem; color: var(--color-primary);">NSTUANS Opening Ceremony & Inauguration</h3>
               <p style="font-size: 0.925rem; color: var(--color-text-muted); margin-bottom: 1.25rem;">Photographic moments from the foundational launching event uniting faculty advisors, university dignitaries, and student organizers.</p>
               <div class="flex justify-between items-center">
-                <a href="./details.html?slug=opening-ceremony" class="btn btn-outline btn-sm">View Album &rarr;</a>
+                <a href="../gallery/details.html?slug=opening-ceremony" class="btn btn-outline btn-sm">View Album &rarr;</a>
                 <button type="button" class="btn btn-primary btn-sm" data-gallery-item data-image-src="../assets/images/Event Opening Ceremony.jpeg" data-caption="NSTUANS Opening Ceremony & Inauguration">Quick View</button>
               </div>
             </div>
@@ -152,7 +152,7 @@
               <h3 style="font-size: 1.35rem; margin-bottom: 0.5rem; color: var(--color-primary);">Campus Poster Presentation & Awareness Art</h3>
               <p style="font-size: 0.925rem; color: var(--color-text-muted); margin-bottom: 1.25rem;">Creative infographic posters and visual presentations produced by students illustrating the health and psychological costs of drug addiction.</p>
               <div class="flex justify-between items-center">
-                <a href="./details.html?slug=poster-presentation" class="btn btn-outline btn-sm">View Album &rarr;</a>
+                <a href="../gallery/details.html?slug=poster-presentation" class="btn btn-outline btn-sm">View Album &rarr;</a>
                 <button type="button" class="btn btn-primary btn-sm" data-gallery-item data-image-src="../assets/images/Poster Presentation.jpeg" data-caption="Campus Poster Presentation & Awareness Art">Quick View</button>
               </div>
             </div>
@@ -172,7 +172,7 @@
               <h3 style="font-size: 1.35rem; margin-bottom: 0.5rem; color: var(--color-primary);">Student Research Idea Forum & Discussions</h3>
               <p style="font-size: 0.925rem; color: var(--color-text-muted); margin-bottom: 1.25rem;">Young scholars sharing empirical research methodologies to study substance trends, socio-economic factors, and preventive public health policies.</p>
               <div class="flex justify-between items-center">
-                <a href="./details.html?slug=research-idea-presentation" class="btn btn-outline btn-sm">View Album &rarr;</a>
+                <a href="../gallery/details.html?slug=research-idea-presentation" class="btn btn-outline btn-sm">View Album &rarr;</a>
                 <button type="button" class="btn btn-primary btn-sm" data-gallery-item data-image-src="../assets/images/Research Idea Presentation.jpeg" data-caption="Student Research Idea Forum">Quick View</button>
               </div>
             </div>
@@ -192,7 +192,7 @@
               <h3 style="font-size: 1.35rem; margin-bottom: 0.5rem; color: var(--color-primary);">Keynote Addresses & Expert Dialogues</h3>
               <p style="font-size: 0.925rem; color: var(--color-text-muted); margin-bottom: 1.25rem;">Engaging speeches and scientific guidance delivered by faculty mentors, visiting doctors, and counseling specialists.</p>
               <div class="flex justify-between items-center">
-                <a href="./details.html?slug=speaker-sessions" class="btn btn-outline btn-sm">View Album &rarr;</a>
+                <a href="../gallery/details.html?slug=speaker-sessions" class="btn btn-outline btn-sm">View Album &rarr;</a>
                 <button type="button" class="btn btn-primary btn-sm" data-gallery-item data-image-src="../assets/images/Speaker.jpeg" data-caption="Keynote Addresses & Expert Dialogues">Quick View</button>
               </div>
             </div>
@@ -209,7 +209,10 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <span class="footer-brand-title">NSTUANS</span>
+          <div class="footer-brand-header">
+            <img src="../assets/images/club logo.jpg" alt="NSTUANS Logo" class="footer-brand-logo">
+            <span class="footer-brand-title">NSTUANS</span>
+          </div>
           <p class="footer-motto">"Say No to Drugs, Say Yes to Life."</p>
           <p style="font-size: 0.875rem;">Noakhali Science and Technology University Anti-Narcotics Society is dedicated to building a conscious, drug-free, and healthy campus community.</p>
         </div>
@@ -220,7 +223,7 @@
             <a href="../about/mission.html">Mission & Vision</a>
             <a href="../about/goals.html">Goals & Research</a>
             <a href="../events/index.html">Upcoming Events</a>
-            <a href="./index.html">Photo Gallery</a>
+            <a href="../gallery/index.html">Photo Gallery</a>
           </div>
         </div>
         <div>
@@ -235,12 +238,10 @@
         <div>
           <h4 class="footer-title">Contact & Campus</h4>
           <p style="font-size: 0.875rem; margin-bottom: 0.5rem;">Noakhali Science and Technology University<br>Sonapur, Noakhali-3814, Bangladesh</p>
-          <p style="font-size: 0.875rem; color: var(--color-accent);">Email & Phone details pending official verification.</p>
         </div>
       </div>
       <div class="footer-bottom">
         <div>&copy; <span id="current-year">2026</span> Noakhali Science and Technology University Anti-Narcotics Society (NSTUANS). All rights reserved.</div>
-        <div>Developed in accordance with NSTUANS SRS & AI Development Instructions.</div>
       </div>
     </div>
   </footer>
@@ -284,7 +285,7 @@
               <h3 style="font-size: 1.35rem; margin-bottom: 0.5rem; color: var(--color-primary);">${album.title}</h3>
               <p style="font-size: 0.925rem; color: var(--color-text-muted); margin-bottom: 1.25rem;">${album.description || ''}</p>
               <div class="flex justify-between items-center">
-                <a href="./details.html?slug=${album.slug}" class="btn btn-outline btn-sm">View Album &rarr;</a>
+                <a href="../gallery/details.html?slug=${album.slug}" class="btn btn-outline btn-sm">View Album &rarr;</a>
                 <button type="button" class="btn btn-primary btn-sm" data-gallery-item data-image-src="${album.cover_image}" data-caption="${album.title}">Quick View</button>
               </div>
             </div>
